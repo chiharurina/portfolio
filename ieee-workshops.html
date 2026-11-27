@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IEEE ComSoc Technical Workshops | Arriana Flores</title>
+    <meta name="description" content="Project manager for hands-on technical workshops for the IEEE Communications Society chapter: building an FM radio, and an intro to software-defined radio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <div class="draft-banner">Draft view. Red dashed boxes are notes to you and never show to visitors. Remove ?draft from the address to see the public page.</div>
+    <header class="site">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Arriana Flores</a>
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="index.html#work">Work</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li class="desk"><a href="index.html#contact">Contact</a></li>
+                        <li class="desk"><a href="resume.pdf" target="_blank" rel="noopener" class="btn small">Résumé</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="cs-hero">
+                <a class="back" href="projects.html">&larr; Projects</a>
+                <p class="eyebrow">IEEE · Communications Society · Workshops</p>
+                <h1>IEEE ComSoc Technical Workshops</h1>
+                <p class="lead">Hands-on workshops that teach students how radio works: building an FM receiver, tuning in with a software-defined radio, and sending audio over a laser. I managed the series.</p>
+
+                <div class="hero-media" data-src="images/ieee/sdr-sharp-fm.jpg" data-poster="" data-alt="SDR# showing an FM broadcast spectrum and waterfall from the workshop guide"></div>
+
+                <div class="meta">
+                    <div><small>Role</small><b>Project Manager</b></div>
+                    <div><small>Chapter</small><b>IEEE, Cal Poly Pomona</b></div>
+                    <div><small>Workshops</small><b>FM radio, SDR, laser audio</b></div>
+                    <div><small>Timeline</small><b>Jan 2026 to present</b></div>
+                </div>
+                <div class="draft-only todo"><b>Add:</b> the FM radio workshop date. The deck only says Fall 2026.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Overview</h2>
+                <p>The series covered PCB layout, RF technology and microcontroller firmware. This page shows three of the workshops. Students learn radio fastest when they can see and hear it. As Project Manager for the IEEE Communications Society chapter, I planned and ran a series of technical workshops: scoping each topic, preparing the materials and parts, and getting presenters and students in the same room with the right equipment.</p>
+                <div class="wins">
+                    <div class="win"><b>50+</b><span>IEEE members reached across the series</span></div>
+                    <div class="win"><b>+68%</b><span>student engagement, from attendance records</span></div>
+                </div>
+                <div class="draft-only todo"><b>Note:</b> the 68% comes from attendance sheets you cannot share, so the page only says it is based on attendance records. Add the comparison period (for example this year versus last year) if you can say it.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>My role</h2>
+                <ul>
+                    <li>Directed the series from curriculum and component purchasing to cross-club collaboration, choosing topics that move from theory to something students build or run themselves.</li>
+                    <li>Co-built the intro to software-defined radio workshop with Michael Miekle, Pedro Amon and Juan: slides, facilitator plan and the student guide.</li>
+                    <li>Organized the FM radio build workshop, presented by Pedro Amon and Justin Gonzalez.</li>
+                    <li>Developed the laser audio workshop with Daniella Rodriguez and Keigo, starting from my own prototype.</li>
+                </ul>
+                <div class="draft-only todo"><b>Confirm spellings:</b> Michael Miekle, Juan (last name?), Keigo (last name?). Add last names and I will update.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Workshop: Build an FM radio (Fall 2026)</h2>
+                <p>Attendees solder a small FM receiver on a custom PCB and listen to broadcast radio through headphones. The slides explain each block of the circuit before anyone picks up an iron, so the board is not a black box.</p>
+                <ul>
+                    <li><b>Tuner chip.</b> An RDA5807 single-chip FM receiver does the stereo decoding, demodulation and audio output, covering roughly 50 to 108 MHz.</li>
+                    <li><b>FM input.</b> An inductor and capacitor pass only the band of interest to the chip's input.</li>
+                    <li><b>Clock.</b> A 32.768 kHz watch crystal gives the tuner a stable reference.</li>
+                    <li><b>Audio out.</b> Inductors filter RF noise, and capacitors block DC before the headphone jack.</li>
+                    <li><b>Channel select.</b> The channel is set over a two-wire serial interface.</li>
+                </ul>
+                <p>The deck ends with three soldering tips, including how to orient the electrolytic capacitors and how to reflow the surface-mount tuner without bridging pins.</p>
+                <div class="gallery">
+                    <figure class="media" data-src="images/ieee/fm-schematic.jpg" data-poster="" data-alt="FM radio workshop schematic slide"><figcaption>The circuit students build, from the workshop deck</figcaption></figure>
+                    <figure class="media" data-src="images/ieee/fm-pcb-3d.jpg" data-poster="" data-alt="3D view of the FM radio PCB with buttons, tuner, headphone jack and screw terminals"><figcaption>3D view of the PCB</figcaption></figure>
+                    <figure class="media" data-src="" data-poster="" data-alt="A finished FM radio board"><figcaption>A finished FM radio board</figcaption></figure>
+                    <figure class="media" data-src="" data-poster="" data-alt="Students soldering at the workshop"><figcaption>Students soldering at the workshop</figcaption></figure>
+                </div>
+                <div class="draft-only todo"><b>Add:</b> the two empty photo slots above: a finished board, and students soldering. Attach the photos in chat and I will drop them in. Also say who designed the PCB if you want to credit them.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Workshop: Intro to software-defined radio (April 10, 2026)</h2>
+                <div class="draft-only todo"><b>Confirm:</b> you wrote "I think" for the April 10, 2026 date. Check it before publishing.</div>
+                <p>A software-defined radio does the work that used to need mixers and filters in software. The workshop covers how an SDR works, what it is used for, and how to pick one, from a low-cost RTL-SDR for receiving to a KrakenSDR for direction finding.</p>
+                <p>The facilitator plan runs about 70 minutes in six parts, and every part starts with a demo:</p>
+                <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Part</th><th>Time</th><th>What attendees see</th></tr></thead><tbody>
+                    <tr><td>RF is everywhere</td><td>10 min</td><td>A key fob press appears as a burst on the waterfall. We only listened.</td></tr>
+                    <tr><td>Reading a waterfall</td><td>15 min</td><td>Tune to an FM station and change gain and bandwidth to see noise and signal peaks</td></tr>
+                    <tr><td>Analog vs digital</td><td>15 min</td><td>Compare an FM broadcast with a pager or ADS-B signal</td></tr>
+                    <tr><td>Record and replay RF</td><td>10 min</td><td>Record IQ samples, stop the live signal, then replay and re-tune the recording</td></tr>
+                    <tr><td>SDR plus Python</td><td>15 to 20 min</td><td>Load a recording, run an FFT and plot the spectrum with a pre-written script</td></tr>
+                    <tr><td>Where this goes</td><td>5 min</td><td>Satellite decoding, direction finding, RF security, antenna testing, senior projects</td></tr>
+                </tbody></table></div>
+                <p>The slide deck covers the theory behind it: the receive chain, analog versus digital signals, I/Q sampling and the SigMF file format for describing recordings. It also shows other things a cheap RTL-SDR can do, like tracking aircraft by their ADS-B broadcasts at 1090 MHz.</p>
+                <div class="gallery">
+                    <figure class="media" data-src="images/ieee/sdr-how-it-works.jpg" data-poster="" data-alt="How an SDR works: antenna, RF front end, ADC, digital down converter and DSP"><figcaption>How an SDR works, from the workshop deck</figcaption></figure>
+                    <figure class="media" data-src="images/ieee/sdr-waterfall.jpg" data-poster="" data-alt="Waterfall display slide showing a spectrum and a scrolling waterfall"><figcaption>Reading a waterfall, from the deck</figcaption></figure>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Student guide</h2>
+                <p>Attendees bring a Windows laptop and earbuds, and the chapter provides the SDR dongles. A written guide walks them through setting up the dipole antenna on a tripod, installing SDR#, tuning to an FM station, and reading the spectrum and waterfall. A second part has them record an IQ file with the RTL-SDR tools and open it in IQEngine to analyze it offline.</p>
+                <figure class="media" data-src="images/ieee/sdr-sharp-fm.jpg" data-poster="" data-alt="SDR# showing an FM broadcast spectrum and waterfall"><figcaption>SDR# tuned to FM broadcast, from the student guide</figcaption></figure>
+            </section>
+
+            <section class="cs-section">
+                <h2>Workshop: Audio over a laser (November 20, 2026)</h2>
+                <p>This workshop shows how audio becomes modulated light, the idea behind fiber optics and LiFi. Attendees build a link that sends music over a laser beam: a laser diode driven by a microphone amplifier on the transmitter, and a solar panel feeding an audio amplifier and speaker on the receiver. They also get practice with soldering and breadboarding.</p>
+                <p>I started with my own prototype. My early test worked but sounded quiet and hissy, because I had not yet added the receiver's volume control or a filter capacitor. I swapped the microphone for a 3.5 mm audio jack, which removed one source of error, and ran the circuit from 3 AA batteries to keep the power simple. I then built the workshop with Daniella Rodriguez and Keigo.</p>
+                <figure class="media" data-src="" data-poster="" data-alt="The laser audio link running at the workshop"><figcaption>The laser audio link running at the workshop</figcaption></figure>
+                <div class="draft-only todo"><b>To write:</b> how the workshop went and what you changed after the prototype (did the hiss get fixed?). Attach a photo or short clip and I will add it.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>What I learned</h2>
+                <ul>
+                    <li>A workshop works when every concept is paired with something people can see, hear or hold.</li>
+                    <li>Parts, written guides and a tested demo matter as much as the slides.</li>
+                </ul>
+                <div class="tags"><span>Project Management</span><span>Software-Defined Radio</span><span>RTL-SDR</span><span>SDR#</span><span>FM Receiver</span><span>PCB Assembly</span><span>Python</span></div>
+                <div class="draft-only todo"><b>To write:</b> One thing that went wrong in a workshop and how you fixed it, in your own words.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Why it matters for show control</h2>
+                <p>Show control teams run on training: new crew need to understand a system before they touch it. Planning a workshop, preparing the kit and teaching the people is the same skill.</p>
+            </section>
+
+            </main>
+
+    <footer><div class="container"><p>© 2026 Arriana Flores · Cal Poly Pomona · Electrical and Computer Engineering</p></div></footer>
+
+    <div class="action-bar" role="navigation" aria-label="Quick contact">
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/arrianaf" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <script src="fx.js"></script>
+    <script>
+        // Draft view: add ?draft to the address to see your to-do notes and empty media slots.
+        if (new URLSearchParams(location.search).has('draft')) document.documentElement.classList.add('draft');
+
+        // Media slots: fill data-src with an image or .mp4 path. Empty slots stay hidden from visitors.
+        document.querySelectorAll('.hero-media, figure.media').forEach(slot => {
+            const src = (slot.dataset.src || '').trim();
+            if (!src) {
+                slot.classList.add('draft-only', 'todo');
+                slot.insertAdjacentHTML('afterbegin', '<b>Empty media slot:</b> ' + (slot.dataset.alt || ''));
+                if (slot.tagName === 'FIGURE') slot.querySelector('figcaption').remove();
+                return;
+            }
+            let m;
+            if (/\.(mp4|webm)$/i.test(src)) {
+                m = document.createElement('video');
+                m.controls = true; m.preload = 'none'; m.playsInline = true;
+                if (slot.dataset.poster) m.poster = slot.dataset.poster;
+                m.setAttribute('aria-label', slot.dataset.alt || '');
+            } else {
+                m = document.createElement('img');
+                m.alt = slot.dataset.alt || ''; m.loading = 'lazy';
+            }
+            m.src = src;
+            slot.prepend(m);
+        });
+        // Hide the gallery if every slot in it is empty
+        document.querySelectorAll('[data-gallery]').forEach(sec => {
+            if (!sec.querySelector('figure.media:not(.draft-only)')) sec.classList.add('draft-only');
+        });
+    </script>
+</body>
+</html>

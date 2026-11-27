@@ -37,8 +37,8 @@
                 <p class="lead">Show control for a Tournament of Roses Parade float: custom software, Gilderfluke controllers, and hydraulic animation that runs for hours on its own.</p>
 
                 <!-- HERO MEDIA: put a photo or .mp4 path in data-src (and a poster image for video in data-poster) -->
-                <div class="hero-media" data-src="" data-poster="" data-alt="Cal Poly Universities Rose Float animation"></div>
-                <div class="draft-only todo"><b>Hero media needed.</b> Best choice: a short clip of the animated mechanism moving. Set <code>data-src</code> on the hero-media element.</div>
+                <div class="hero-media" data-src="images/rose-float/bench-test.mp4" data-poster="images/rose-float/bench-test-poster.jpg" data-alt="Bench test: linear actuators moving while a laptop shows live bar graphs of timing and extension"></div>
+                <div class="draft-only todo"><b>Hero:</b> currently the bench-test clip. If you have a clip of the finished float animation moving, swap it in.</div>
 
                 <div class="meta">
                     <div><small>Role</small><b>Show control team member</b></div>
@@ -65,13 +65,14 @@
                     <li>Programmed hydraulic animation sequences in Gilderfluke PC-MACs.</li>
                     <li>Tuned hydraulic pressures for smooth, repeatable motion.</li>
                     <li>Engineered standalone operation for animation and audio.</li>
+                    <li>Co-built, documented and tested the team's GilderTerm simulator with Kaleb Lee, and wrote up the bugs I found.</li>
                 </ul>
                 <div class="draft-only todo"><b>To write:</b> One sentence on team size and which parts were yours alone versus shared with the show control team.</div>
             </section>
 
             <section class="cs-section">
                 <h2>System architecture</h2>
-                <p>A custom program ties the Gilderfluke show controllers and the audio repeaters together so animation and audio run as one show. The float can also run on its own, without the main show control box.</p>
+                <p>A custom program ties the Gilderfluke show controllers and the audio repeaters together so animation and audio run as one show. The float can also run on its own, without the main show control box. In the cabinet, the controllers are networked through an industrial Ethernet switch.</p>
                 <div class="arch" role="img" aria-label="Simplified architecture: custom show control program, Gilderfluke show controllers and audio repeaters, then hydraulic animation and float audio.">
                     <div class="layer"><div class="node"><b>Custom show control program</b><span>PowerShell and JavaScript</span></div></div>
                     <div class="link"></div>
@@ -90,12 +91,37 @@
             </section>
 
             <section class="cs-section">
+                <h2>Show control hardware</h2>
+                <p>The float's animation is driven by Gilderfluke controllers mounted in a control cabinet. Each controller axis is labeled by the move it drives (for example the right wing), a 16-channel relay bank handles switched outputs, and an industrial Ethernet switch ties the controllers together. A smaller portable enclosure holds a controller, power supply, breakers and an emergency stop for bench work, and a numbered connector panel brings every channel out to labeled XLR connectors.</p>
+                <div class="gallery"><figure class="media" data-src="images/rose-float/cabinet.jpg" data-poster="" data-alt="Show control cabinet: Gilderfluke controller boards, a 16-channel relay bank, an Ethernet switch and a serial converter"><figcaption>Show control cabinet: Gilderfluke controller boards, a 16-channel relay bank, an Ethernet switch and a serial converter</figcaption></figure><figure class="media" data-src="images/rose-float/portable-box.jpg" data-poster="" data-alt="Portable control enclosure with a controller, power supply, breakers and an emergency stop"><figcaption>Portable control enclosure with a controller, power supply, breakers and an emergency stop</figcaption></figure><figure class="media" data-src="images/rose-float/connector-panel.jpg" data-poster="" data-alt="Numbered connector panel being tested with a multimeter"><figcaption>Numbered connector panel being tested with a multimeter</figcaption></figure><figure class="media" data-src="images/rose-float/cabinet-detail.jpg" data-poster="" data-alt="Close-up: controller axes labeled by function, relay bank, Ethernet switch and serial converter"><figcaption>Close-up: controller axes labeled by function, relay bank, Ethernet switch and serial converter</figcaption></figure></div>
+                <div class="draft-only todo"><b>To write:</b> Which of these you wired or built, and the total number of animated axes on the float (you said the float is driven by timing and extensions; give the count if you want it on the page).</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>GilderTerm simulator</h2>
+                <p>GilderTerm is the software used to tune the Gilderfluke controllers, and learning it normally means having the control box in front of you. Kaleb Lee and I built a Java simulator that runs in a command prompt so new team members can practice without the hardware. I also documented how it behaves and tested it. <a href="https://github.com/KLee-2524/CPRF_JavaGilderTermSim" target="_blank" rel="noopener">The code is on GitHub.</a></p>
+                <p>The simulator models four axes and both configuration screens of the real software:</p>
+                <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Screen</th><th>What you can set on each axis (ranges as documented)</th></tr></thead><tbody><tr><td>Main config</td><td>Minimum and maximum travel (0 to 255), forced position, power-on default position, velocity limit (0.00 to 10.00)</td></tr><tr><td>Feedback config</td><td>Enable or disable the axis, proportional gain (0.5 to 10), integral gain (0.5 to 1.5), derivative gain (0.5 to 1.5), reversed output</td></tr></tbody></table></div>
+                <h3>Testing and bug reports</h3>
+                <p>My documentation lists every option, what the simulator does with it, and which features are out of scope. I also tested the edges of each input and wrote up what broke, ranked by severity. Fixes that came out of the testing:</p>
+                <ul>
+                    <li><b>Velocity limit.</b> Typing 10.009 rounded up to 10.01 and was accepted. The range check was changed to 0.000 to 10.000 with rounding to two decimals.</li>
+                    <li><b>Gains.</b> Values just under the 0.5 minimum, such as 0.499, could be set. The check now compares against 0.5 exactly, with rounding to three decimals.</li>
+                    <li><b>Whole-number errors.</b> Entering a decimal for min, max, forced position or power-on default gave a misleading message. Those fields now accept two-decimal values.</li>
+                    <li><b>Reset problem.</b> Gains could not be reset to 0 because 0 was out of range, so the defaults were set to 0.5.</li>
+                </ul>
+                <p>Still open when I wrote it up: the simulator accepts a minimum travel higher than the maximum.</p>
+                <div class="draft-only todo"><b>Optional:</b> add a line on which parts of the simulator code you wrote versus Kaleb, and a screenshot of it running.</div>
+            </section>
+
+            <section class="cs-section">
                 <h2>Results</h2>
                 <ul>
                     <li>Animation and audio ran for more than 7 hours continuously while disconnected from the main show control box.</li>
                     <li>Hydraulic motion tuned to be smooth and repeatable.</li>
+                    <li>The team now has a hardware-free simulator and written documentation for learning the controller software.</li>
                 </ul>
-                <div class="tags"><span>Gilderfluke PC-MACs</span><span>PowerShell</span><span>JavaScript</span><span>Hydraulics</span><span>Audio repeaters</span></div>
+                <div class="tags"><span>Java</span><span>Gilderfluke PC-MACs</span><span>PowerShell</span><span>JavaScript</span><span>Hydraulics</span><span>Audio repeaters</span></div>
                 <div class="draft-only todo"><b>To write:</b> How the 7+ hour figure was measured (test setup, date), and any failures you found and fixed during reliability testing.</div>
             </section>
 
@@ -115,14 +141,13 @@
             </section>
 
             <section class="cs-section" data-gallery>
-                <h2>Gallery</h2>
+                <h2>More from the float</h2>
                 <div class="gallery">
                     <figure class="media" data-src="" data-poster="" data-alt="Float animation in motion, short video"><figcaption>Float animation in motion, short video</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Behind the scenes: hydraulic system"><figcaption>Behind the scenes: hydraulic system</figcaption></figure>
+                    <figure class="media" data-src="images/rose-float/hydraulic-panel.jpg" data-poster="" data-alt="Hydraulic and engine control panel on the float chassis: RPM, coolant, oil pressure, hydraulic oil temperature and drive pressure gauges, plus pump and kill switches"><figcaption>Hydraulic and engine control panel on the float chassis: RPM, coolant, oil pressure, hydraulic oil temperature and drive pressure gauges, plus pump and kill switches</figcaption></figure>
                     <figure class="media" data-src="" data-poster="" data-alt="Gilderfluke PC-MACs programming screen"><figcaption>Gilderfluke PC-MACs programming screen</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Show control hardware"><figcaption>Show control hardware</figcaption></figure>
                 </div>
-                <div class="draft-only todo"><b>Before publishing media:</b> confirm you have permission to share team and collaborative project photos, and keep each video short and compressed (under about 5 MB) so it loads on expo wifi.</div>
+                <div class="draft-only todo"><b>Add if you have them:</b> a clip of the finished animation and a screenshot of your PC-MACs programming.</div>
             </section>
 
 

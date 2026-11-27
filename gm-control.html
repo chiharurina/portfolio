@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Game Master Control Interface | Arriana Flores</title>
+    <meta name="description" content="A web control page for the Retro Rewind escape room: game masters run shows, reset rooms and see which devices are online, over Flask, Socket.IO and MQTT.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <div class="draft-banner">Draft view. Red dashed boxes are notes to you and never show to visitors. Remove ?draft from the address to see the public page.</div>
+    <header class="site">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Arriana Flores</a>
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="index.html#work">Work</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li class="desk"><a href="index.html#contact">Contact</a></li>
+                        <li class="desk"><a href="resume.pdf" target="_blank" rel="noopener" class="btn small">Résumé</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="cs-hero">
+                <a class="back" href="projects.html">&larr; Projects</a>
+                <p class="eyebrow">Retro Rewind Escape Room · Show software</p>
+                <h1>Game Master Control Interface</h1>
+                <p class="lead">One web page the game master uses to run a four-room escape room: start shows, reset rooms, watch the timers and see at a glance which controllers are online.</p>
+
+                <div class="hero-media" data-src="images/gm/overview.jpg" data-poster="" data-alt="Escape Room GM Control Center showing room timers, device status for four rooms and the Maintenance Room workflow"></div>
+
+                <div class="meta">
+                    <div><small>Role</small><b>Designer and developer</b></div>
+                    <div><small>Runs on</small><b>Raspberry Pi, in a browser</b></div>
+                    <div><small>Stack</small><b>Flask, Socket.IO, MQTT</b></div>
+                    <div><small>Rooms</small><b>4</b></div>
+                </div>
+                <p class="center"><a class="btn ghost" href="https://github.com/chiharurina/GM-Server" target="_blank" rel="noopener">View the code on GitHub</a></p>
+                <div class="draft-only todo"><b>Confirm:</b> the "Runs on Raspberry Pi" line comes from the README ("http://&lt;pi-ip&gt;:5000"). Check it matches your install.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>What it does</h2>
+                <p>The Retro Rewind escape room has four rooms (Maintenance, Tron, Temple and Haunted House), each with its own controller and a PLC. The game master needs to see all of it and trigger the right effect at the right moment. This page is that console.</p>
+                <ul>
+                    <li><b>Status at a glance.</b> Every controller and PLC has a light that turns ONLINE on a heartbeat and OFFLINE after 3 seconds of silence. A badge shows whether the page, the server and the broker are connected.</li>
+                    <li><b>Workflow per room.</b> The PLC reports the current step. The page shows "Step N", highlights that row in the room's workflow list, and shows a line of detail text under it.</li>
+                    <li><b>Show controls.</b> Large buttons trigger each room's shows and effects, such as powering on Ronnie, the monkey animations, the temple door and the Demogorgon shows. Every room has a reset button.</li>
+                    <li><b>Timers.</b> A timer per room plus an overall timer for the whole group. Pressing the first button in a room starts that room's timer and stops the last one. Finish stops the overall timer.</li>
+                    <li><b>Light controls.</b> Each room has Power and Flash buttons for its lighting group, sent as validated commands to the lighting bridge.</li>
+                    <li><b>Feedback on every press.</b> A green popup confirms a command was sent. A red popup says when it was not, for example when the broker is down, so a button never fails silently.</li>
+                </ul>
+                <div class="gallery">
+                    <figure class="media" data-src="images/gm/workflow.jpg" data-poster="" data-alt="Maintenance Room workflow list with step 1 highlighted, lights group controls and the Power on Ronnie button"><figcaption>Maintenance Room workflow, lights and controls</figcaption></figure>
+                    <figure class="media" data-src="images/gm/temple-controls.jpg" data-poster="" data-alt="Temple Room GM controls: monkey animations, temple ambience, tail animation, open temple door and reset"><figcaption>Temple Room controls</figcaption></figure>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2>How it works</h2>
+                <p><b>Browser</b> &rarr; Socket.IO &rarr; <b>Flask server</b> &rarr; MQTT &rarr; <b>Mosquitto broker</b> &rarr; <b>ESP32s and PLC</b></p>
+                <p>The browser never talks to the hardware or the broker directly. A button press goes to the Flask server, which turns it into an MQTT command on a topic like <code style="overflow-wrap:anywhere">rr/&lt;room&gt;/&lt;device&gt;/cmd</code>. Devices publish heartbeats and status back on the same topic tree, and the server pushes that to every open GM page.</p>
+                <ul>
+                    <li><b>Commands are never retained,</b> so a device that reconnects cannot replay an old command and fire a show by accident.</li>
+                    <li><b>The PLC has the final say.</b> Buttons wired through the PLC send an integer command code, and the PLC decides whether the command is allowed to run.</li>
+                    <li><b>Adding a button is small.</b> One line of HTML and one line mapping it to a device and command. A button with no mapping shows a red popup instead of doing nothing.</li>
+                    <li><b>Works offline.</b> The Socket.IO client is served from the Pi, so the room needs no internet.</li>
+                    <li><b>Starts on boot.</b> It runs as a systemd service on the Pi.</li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2>Holy Grail tile position</h2>
+                <p>In the Temple Room the page shows where a player is standing on the Holy Grail puzzle floor. Twelve distance sensors become twelve rows, and the highlighted cell in each row shows which tile range the player is in. Readings outside the valid ranges, including no-return readings, show as no player detected. The page also shows the latest raw reading from the Lost Ark scale.</p>
+                <figure class="media" data-src="images/gm/temple-radar.jpg" data-poster="" data-alt="Temple Room page with device status, current phase and the Holy Grail tile position panel"><figcaption>Temple Room: status, current phase and Holy Grail tile position</figcaption></figure>
+            </section>
+
+            <section class="cs-section">
+                <h2>Testing without the hardware</h2>
+                <p>A small simulator pretends to be every room's controller and PLC. It sends heartbeats, prints each command it receives and moves each room one workflow step forward per command. I could test the page and the timers at my desk without the rooms powered up.</p>
+            </section>
+
+            <section class="cs-section">
+                <h2>What I learned</h2>
+                <ul>
+                    <li>An operator console has to be obvious under pressure: big buttons, clear status and no silent failures.</li>
+                    <li>Keeping the safety decision in the PLC means the web page can be changed freely without risking the show.</li>
+                </ul>
+                <div class="tags"><span>Python</span><span>Flask</span><span>Socket.IO</span><span>MQTT</span><span>Mosquitto</span><span>Operator UI</span><span>Raspberry Pi</span></div>
+                <div class="draft-only todo"><b>To write:</b> one thing that went wrong while running it with real players, and what you changed. Also a photo of a game master using it, if you have one.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Why it matters for show control</h2>
+                <p>Operators run shows from a console like this every day. It connects my work on controllers, PLC logic and networking into one tool a non-engineer can run.</p>
+            </section>
+
+            </main>
+
+    <footer><div class="container"><p>© 2026 Arriana Flores · Cal Poly Pomona · Electrical and Computer Engineering</p></div></footer>
+
+    <div class="action-bar" role="navigation" aria-label="Quick contact">
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/arrianaf" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <script src="fx.js"></script>
+    <script>
+        // Draft view: add ?draft to the address to see your to-do notes and empty media slots.
+        if (new URLSearchParams(location.search).has('draft')) document.documentElement.classList.add('draft');
+
+        // Media slots: fill data-src with an image or .mp4 path. Empty slots stay hidden from visitors.
+        document.querySelectorAll('.hero-media, figure.media').forEach(slot => {
+            const src = (slot.dataset.src || '').trim();
+            if (!src) {
+                slot.classList.add('draft-only', 'todo');
+                slot.insertAdjacentHTML('afterbegin', '<b>Empty media slot:</b> ' + (slot.dataset.alt || ''));
+                if (slot.tagName === 'FIGURE') slot.querySelector('figcaption').remove();
+                return;
+            }
+            let m;
+            if (/\.(mp4|webm)$/i.test(src)) {
+                m = document.createElement('video');
+                m.controls = true; m.preload = 'none'; m.playsInline = true;
+                if (slot.dataset.poster) m.poster = slot.dataset.poster;
+                m.setAttribute('aria-label', slot.dataset.alt || '');
+            } else {
+                m = document.createElement('img');
+                m.alt = slot.dataset.alt || ''; m.loading = 'lazy';
+            }
+            m.src = src;
+            slot.prepend(m);
+        });
+        // Hide the gallery if every slot in it is empty
+        document.querySelectorAll('[data-gallery]').forEach(sec => {
+            if (!sec.querySelector('figure.media:not(.draft-only)')) sec.classList.add('draft-only');
+        });
+    </script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>UAV Flight Stack and Telemetry | Arriana Flores</title>
-    <meta name="description" content="Case study: embedded flight stack and SDR telemetry for the Northrop Grumman Collaboration Project UAV.">
+    <title>NGCP Multirole Aircraft: Avionics and RF Direction Finding | Arriana Flores</title>
+    <meta name="description" content="Case study: avionics, power and radio direction finding for the Northrop Grumman Collaboration Project Multirole Aircraft.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,12 +33,12 @@
             <section class="cs-hero">
                 <a class="back" href="index.html#work">&larr; Selected work</a>
                 <p class="eyebrow">Northrop Grumman Collaboration Project · Embedded Systems · RF</p>
-                <h1>UAV Flight Stack and Telemetry</h1>
-                <p class="lead">An embedded flight stack and radio telemetry backbone for a student UAV, built and debugged across every flight test cycle.</p>
+                <h1>NGCP Multirole Aircraft: Avionics and RF Direction Finding</h1>
+                <p class="lead">A student-built search-and-drop aircraft that finds a radio signal and delivers a water package. I presented its electrical and radio direction finding design at our Preliminary Design Review.</p>
 
                 <!-- HERO MEDIA: put a photo or .mp4 path in data-src (and a poster image for video in data-poster) -->
-                <div class="hero-media" data-src="" data-poster="" data-alt="NGCP UAV"></div>
-                <div class="draft-only todo"><b>Hero media needed.</b> Best choice: the aircraft in flight or the avionics on the bench. Set <code>data-src</code> on the hero-media element.</div>
+                <div class="hero-media" data-src="images/ngcp/avionics-bay.jpg" data-poster="" data-alt="Multirole Aircraft avionics bay: KrakenSDR in a heat-sink case on a 3D-printed tray, antenna cables, battery and flight electronics"></div>
+                <div class="draft-only todo"><b>Hero:</b> avionics bay photo (it has your hand in the corner). Swap in a photo of the aircraft in flight if you have one.</div>
 
                 <div class="meta">
                     <div><small>Role</small><b>Team Lead</b></div>
@@ -50,22 +50,23 @@
 
             <section class="cs-section">
                 <h2>Overview</h2>
-                <p>The Northrop Grumman Collaboration Project (NGCP) is a university program in which student teams build and fly unmanned aircraft. I lead the team and built the flight stack and the telemetry backbone.</p>
-                <p class="caption">NGCP is a university collaboration project. It is not employment with Northrop Grumman.</p>
+                <p>The Northrop Grumman Collaboration Project (NGCP) is a university program in which student teams build and fly unmanned systems. This year's mission is a rescue scenario: the Multirole Aircraft (MRA) searches for a stranded survivor by their radio signal, then drops an emergency water package near them. Cal Poly Pomona builds the MRA and a ground vehicle, Cal Poly San Luis Obispo builds a medical evacuation aircraft, and a ground control station ties them together. I lead the team and own the electrical and RF side of the MRA.</p>
+                <p class="caption">NGCP is a university collaboration project sponsored by Northrop Grumman. It is not employment with Northrop Grumman. Slides shown on this page are from our Preliminary Design Review.</p>
                 <div class="wins">
                     <div class="win"><b>30%</b><span>fewer communication errors</span></div>
-                    <div class="win"><b>On time</b><span>telemetry backbone delivery</span></div>
+                    <div class="win"><b>20 min</b><span>MRA endurance requirement</span></div><div class="win"><b>300 ft</b><span>water package drop radius</span></div>
                 </div>
             </section>
 
             <section class="cs-section">
                 <h2>My role</h2>
                 <ul>
-                    <li>Designed a flight stack using Raspberry Pi, Pixhawk and QGroundControl.</li>
+                    <li>Designed a flight stack using Raspberry Pi, CubePilot Orange+ flight controller and QGroundControl.</li>
                     <li>Optimized data flow over I2C and UART, reducing communication errors by 30%.</li>
                     <li>Built a cost-efficient UAV telemetry backbone using KrakenSDR on Linux.</li>
                     <li>Managed radio direction finding for high-reliability performance and on-time delivery.</li>
                     <li>Prototyped and debugged the embedded flight control stack across all flight test cycles.</li>
+                    <li>Presented the MRA electrical design at the Preliminary Design Review (April 3, 2026): avionics, radio direction finding, power distribution and the power budget.</li>
                 </ul>
                 <div class="draft-only todo"><b>To write:</b> Team size, and which parts you built hands-on versus directed as Team Lead.</div>
             </section>
@@ -73,12 +74,12 @@
             <section class="cs-section">
                 <h2>System architecture</h2>
                 <p>The stack bridges high-level mission planning with low-level hardware execution. A separate radio chain handles telemetry and direction finding.</p>
-                <div class="arch" role="img" aria-label="Simplified architecture: QGroundControl mission planning, Raspberry Pi and Pixhawk flight stack linked over I2C and UART, and a KrakenSDR telemetry chain on Linux.">
+                <div class="arch" role="img" aria-label="Simplified architecture: QGroundControl mission planning, Raspberry Pi and CubePilot Orange+ flight stack linked over I2C and UART, and a KrakenSDR telemetry chain on Linux.">
                     <div class="layer"><div class="node"><b>QGroundControl</b><span>mission planning</span></div></div>
                     <div class="link"></div>
                     <div class="layer">
                         <div class="node"><b>Raspberry Pi</b><span>embedded computer, Linux</span></div>
-                        <div class="node"><b>Pixhawk</b><span>flight controller</span></div>
+                        <div class="node"><b>CubePilot Orange+</b><span>flight controller</span></div>
                     </div>
                     <div class="link"></div>
                     <div class="layer"><div class="node bus"><b>I2C / UART data links</b><span>optimized, 30% fewer errors</span></div></div>
@@ -90,14 +91,78 @@
             </section>
 
             <section class="cs-section">
+                <h2>The aircraft and its requirements</h2>
+                <p>The MRA flies a roughly 20 minute mission: manual takeoff, autonomous search for the survivor's signal, a package drop, then manual landing. The requirements I worked against, from our Preliminary Design Review:</p>
+                <div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Requirement</th><th>Status at PDR</th></tr></thead><tbody>
+                    <tr><td>MRA_01</td><td>Radio frequency search that meets the system geolocation requirement</td><td>Not yet compliant; needs field test</td></tr>
+                    <tr><td>MRA_03</td><td>20 minute minimum fully loaded flight time</td><td>Open: avionics alone is fine, shared with propulsion on one battery is not</td></tr>
+                    <tr><td>MRA_11</td><td>Weight limit 35 lb</td><td>24.4 lb unloaded</td></tr>
+                    <tr><td>MRA_15</td><td>Working first-person view camera</td><td>Demonstrated</td></tr>
+                    <tr><td>MRA_17</td><td>Telemetry from the aircraft to the ground station</td><td>Not yet compliant</td></tr>
+                </tbody></table></div>
+                <p class="caption">Summarized from the PDR compliance matrices. Requirement text is shortened.</p>
+                <div class="draft-only todo"><b>Check:</b> MRA_15 shows as compliant, MRA_17 as not yet. Update the status column if anything has changed since the April 3 review.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Avionics architecture</h2>
+                <p>A Raspberry Pi 5 sits next to a CubePilot Orange+ flight controller. The Orange+ runs ArduPilot and handles manual, semi-autonomous and fully autonomous flight, with the receiver, GPS, airspeed sensor, motor controller and servos attached. The Pi is the companion computer: flight mode management, the telemetry gateway, mission logic and sensor fusion. The flight controller has two power inputs for redundancy, a 12S battery for propulsion and a 5S battery for avionics.</p>
+                <figure class="media" data-src="images/ngcp/pdr-avionics-block-diagram.jpg" data-poster="" data-alt="Main avionics block diagram from our PDR"><figcaption>Main avionics block diagram, from our Preliminary Design Review</figcaption></figure>
+                <div class="draft-only todo"><b>To write:</b> Which links in this diagram are I2C and which are UART, and what caused the communication errors before your 30% fix.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Radio direction finding</h2>
+                <p>The aircraft locates a survivor by their Family Radio Service (462 to 467 MHz) handheld. A KrakenSDR with five synchronized receive channels measures the direction a signal arrives from, using correlative interferometry. Its range of 24 to 1766 MHz covers the FRS band.</p>
+                <p>The off-the-shelf setup depends on an Android app over Wi-Fi, which does not work for a drone. We replaced it with a KrakenSDR server running on the Raspberry Pi 5 for signal processing, an Xbee XR 900 radio modem for the link to the ground, and custom triangulation software, built by teammate Jan Pastor and me, that combines bearings with the flight controller's GPS position to estimate where the signal is coming from.</p>
+                <figure class="media" data-src="images/ngcp/pdr-kraken-data-flow.jpg" data-poster="" data-alt="Custom data flow for the KrakenSDR direction finding system, from our PDR"><figcaption>Custom data flow for the KrakenSDR system, from our Preliminary Design Review</figcaption></figure>
+                <div class="gallery">
+                    <figure class="media" data-src="images/ngcp/krakensdr-config-screen.jpg" data-poster="" data-alt="KrakenSDR configuration screen running on the Raspberry Pi, set to 462.625 MHz"><figcaption>KrakenSDR configuration screen on the Pi during a field test, set to 462.625 MHz</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/triangulator.jpg" data-poster="" data-alt="Custom triangulation dashboard showing bearing lines and an estimated location on a map"><figcaption>Our triangulation dashboard (Jan Pastor and me): bearing lines, an estimated location and the error against a reference marker</figcaption></figure>
+                </div>
+                <figure class="media" data-src="images/ngcp/krakenrf-map.jpg" data-poster="" data-alt="KrakenRF map view of a logged run at 462.5 MHz with the flight path, a signal heatmap and a bearing line"><figcaption>KrakenRF map view of a logged run at 462.5 MHz (113 data points): the path flown, a signal heatmap and a bearing line</figcaption></figure>
+                <div class="draft-only todo"><b>Confirm:</b> what the 250 m residual error in the dashboard screenshot was measured against.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Antenna array</h2>
+                <p>Jan Pastor and I tested the arrays, indoors in our lab and outdoors with the aircraft. The direction finding antennas are mounted on a 3D-printed frame above the fuselage. The team tested two circular array sizes, a larger one tuned to 462.6375 MHz and a smaller one. The smaller array has about half the footprint, which suits an aircraft, at the cost of coarser angular resolution (about 16 degrees versus about 8). It was the preferred choice for its portable size.</p>
+                <div class="gallery">
+                    <figure class="media" data-src="images/ngcp/antenna-array-closeup.jpg" data-poster="" data-alt="Antenna array frame with labeled coax cables mounted above the fuselage"><figcaption>Array frame with numbered coax cables for each channel</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/aircraft-antenna-frame.jpg" data-poster="" data-alt="Aircraft on the ground with the white antenna frame mounted and the ground station laptop behind it"><figcaption>Aircraft with the array mounted, ground station laptop behind it</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/antenna-frame-bench-test.jpg" data-poster="" data-alt="Antenna frame on a cardboard box on a cart for a ground test"><figcaption>Antenna frame on a box during a ground test</figcaption></figure>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Power distribution and budget</h2>
+                <p>The aircraft uses two batteries, a 12S LiPo for propulsion and a 5S LiPo for avionics. A custom power distribution board, designed by the PCB subteam within MRA Electrical, protects against under-voltage, over-voltage and over-current and short circuits, monitors the 5 V rail, and fails over gracefully from the 12S battery to the 5S battery. Simulated buck converter efficiency is 92 to 95 percent.</p>
+                <div class="gallery">
+                    <figure class="media" data-src="images/ngcp/pdr-pdb-board.jpg" data-poster="" data-alt="Power distribution board render and feature list, from our PDR"><figcaption>Power distribution board, from our Preliminary Design Review</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/pdr-buck-efficiency.jpg" data-poster="" data-alt="Simulated buck converter efficiency versus output current at four battery voltages"><figcaption>Simulated buck converter efficiency at four battery voltages</figcaption></figure>
+                </div>
+                <h3>Avionics power budget</h3>
+                <div class="tbl-wrap"><table class="tbl"><thead><tr><th>5 V rail load</th><th>Current</th><th>Power</th></tr></thead><tbody>
+                    <tr><td>KrakenSDR</td><td>2.5 A</td><td>12.5 W</td></tr>
+                    <tr><td>Cube Orange+</td><td>3.0 A</td><td>15.0 W</td></tr>
+                    <tr><td>Raspberry Pi 5</td><td>5.0 A</td><td>25.0 W</td></tr>
+                    <tr><td>Receiver and FPV camera</td><td>0.92 A</td><td>4.6 W</td></tr>
+                    <tr><td><b>5 V rail total</b></td><td><b>11.42 A</b></td><td><b>57.1 W</b></td></tr>
+                </tbody></table></div>
+                <p>Five servos add about 12.6 W on average, for roughly 69.7 W of avionics. On their own, the avionics would run about 281 minutes on the 12S battery or about 61 minutes on the 5S battery. The check that matters is propulsion and avionics together on the 12S battery, which came out at about 16.1 minutes. That is short of the 20 minute requirement, so flight time was marked not yet compliant at the review. I'm showing it because finding that gap early is the point of a design review.</p>
+                <div class="draft-only todo"><b>To write:</b> What the team changed after the review to close the gap (larger battery, lighter propulsion draw, or a revised estimate). I did not guess.</div>
+            </section>
+
+            <section class="cs-section">
                 <h2>Results</h2>
                 <ul>
                     <li>Communication errors reduced by 30% after optimizing I2C and UART data flow.</li>
                     <li>Flight control stack prototyped and debugged across all flight test cycles.</li>
+                    <li>Electrical and RF design presented at the Preliminary Design Review, with the open flight time gap identified in the power budget.</li>
                     <li>Telemetry backbone delivered on time.</li>
                 </ul>
-                <div class="tags"><span>Raspberry Pi</span><span>Pixhawk</span><span>QGroundControl</span><span>I2C / UART</span><span>KrakenSDR</span><span>Linux</span></div>
-                <p style="margin-top:14px">Next step: a <a href="projects.html#project-09">custom SDR board</a>, now in development.</p>
+                <div class="tags"><span>Raspberry Pi 5</span><span>CubePilot Orange+</span><span>ArduPilot</span><span>Power Budget</span><span>QGroundControl</span><span>I2C / UART</span><span>KrakenSDR</span><span>Linux</span></div>
+                <p style="margin-top:14px">Next step: a custom SDR board, now in development.</p>
                 <div class="draft-only todo"><b>To write:</b> How the 30% was measured (before and after, over how many flights or test hours).</div>
             </section>
 
@@ -117,14 +182,14 @@
             </section>
 
             <section class="cs-section" data-gallery>
-                <h2>Gallery</h2>
+                <h2>Test day and bench</h2>
                 <div class="gallery">
-                    <figure class="media" data-src="" data-poster="" data-alt="UAV on the bench or in flight"><figcaption>UAV on the bench or in flight</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Raspberry Pi and Pixhawk wiring"><figcaption>Raspberry Pi and Pixhawk wiring</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="KrakenSDR setup"><figcaption>KrakenSDR setup</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="QGroundControl screen during a test"><figcaption>QGroundControl screen during a test</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/field-test-selfie.jpg" data-poster="" data-alt="Field test: teammates with a laptop, antenna and radio on an open dirt road, me in the foreground"><figcaption>Field test day with the direction finding laptop and antenna</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/team-lab.jpg" data-poster="" data-alt="Three NGCP electrical team members at the lab bench"><figcaption>Electrical team at the lab bench</figcaption></figure>
+                    <figure class="media" data-src="images/ngcp/qgroundcontrol-night.jpg" data-poster="" data-alt="QGroundControl on a laptop at night showing the aircraft armed in manual mode over a campus map"><figcaption>QGroundControl at a night test, aircraft armed in manual mode</figcaption></figure>
+                    <figure class="media" data-src="" data-poster="" data-alt="Short flight clip"><figcaption>Short flight clip</figcaption></figure>
                 </div>
-                <div class="draft-only todo"><b>Before publishing media:</b> confirm you have permission to share team and collaborative project photos, and keep each video short and compressed (under about 5 MB) so it loads on expo wifi.</div>
+                <div class="draft-only todo"><b>Add:</b> a short flight clip if you have one. Not used: the KrakenRF map screenshot (shows browser bookmarks and an email tab) and the terminal screenshot (network addresses).</div>
             </section>
 
 

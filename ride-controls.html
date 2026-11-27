@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Roller Coaster Ride Controls | Arriana Flores</title>
+    <meta name="description" content="In progress: control system design for a ride engineering competition roller coaster, preparing for the Preliminary Design Review.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <div class="draft-banner">Draft view. Red dashed boxes are notes to you and never show to visitors. Remove ?draft from the address to see the public page.</div>
+    <header class="site">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Arriana Flores</a>
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="index.html#work">Work</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li class="desk"><a href="index.html#contact">Contact</a></li>
+                        <li class="desk"><a href="resume.pdf" target="_blank" rel="noopener" class="btn small">Résumé</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="cs-hero">
+                <a class="back" href="index.html#work">&larr; Selected work</a>
+                <p class="eyebrow">Ride Controls · In Progress</p>
+                <h1>Roller Coaster Ride Controls</h1>
+                <p class="lead">I'm the Controls Lead for a ride engineering competition roller coaster. The design is in progress and our team is preparing for the upcoming Preliminary Design Review (PDR).</p>
+
+                <div class="hero-media" data-src="images/rec/operator-panel-sketch.jpg" data-poster="" data-alt="Hand-drawn concept for the operator control panel: key switches, mode buttons, e-stop, run buttons, block indicator lights and an LCD screen"></div>
+
+                <div class="meta">
+                    <div><small>Role</small><b>Controls Lead</b></div>
+                    <div><small>Status</small><b>In progress</b></div>
+                    <div><small>Next milestone</small><b>Preliminary Design Review</b></div>
+                    <div><small>Team</small><b>Ride engineering competition</b></div>
+                </div>
+                <div class="draft-only todo"><b>Add:</b> the PDR date and the competition name/school if you want them shown.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Overview</h2>
+                <p>Our team is designing a roller coaster for a ride engineering competition. As Controls Lead, I'm designing how the ride is operated and kept safe: a block system so only one train can occupy a zone at a time, an operator control panel, and the PLC, sensor and software work behind them. We're preparing the control design for the Preliminary Design Review.</p>
+                <div class="draft-only todo"><b>To write:</b> One or two sentences on the coaster itself (theme, number of trains, track length) and what the competition judges.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>My role</h2>
+                <ul>
+                    <li>Lead the controls effort and coordinate four sub-teams: PLC, Block Zone (sensors), Operation Panel and Software.</li>
+                    <li>Design the operator control panel and its modes.</li>
+                    <li>Define the block-zone logic that the PLC and sensors will implement.</li>
+                </ul>
+                <div class="draft-only todo"><b>To write:</b> Team size and who leads each sub-team, if you want it shown.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Operator control panel concept</h2>
+                <p>The sketch at the top of this page is my concept for the operator panel. The top row holds the power key, a function and a maintenance mode selector, the e-stop key reset and the large e-stop. The bottom row holds two run buttons, a normal stop button, and two optional buttons for loading (guests getting on the train) and the station gate. Those two depend on the mechanical team's design. A row of six indicator lights shows the state of the blocks, and an LCD screen sits between the lights and the buttons.</p>
+                <div class="draft-only todo"><b>Confirm:</b> the sketch shows six block lights; the home-page simulator shows five blocks. Say which is right for the real ride, or leave as is since the simulator is only a concept.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Control system</h2>
+                <p>The team's PLC is an AutomationDirect Productivity1000 with a P1-550 CPU, a P1-08ND3 input module and a P1-08TRS relay output module. Sensors in each block zone report whether a train is present, and the logic only lets a train leave a block when the next one is proven clear. I built a small <a href="index.html#demo">educational simulator</a> to explain this idea. It is not the competition ride's control code.</p>
+                <div class="draft-only todo"><b>To write for PDR:</b> sensor type and count per block, what the PLC outputs drive (brakes, lift, gates), how an e-stop works, and what happens in maintenance mode versus function mode.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Where it stands</h2>
+                <ul>
+                    <li>Operator panel concept drawn.</li>
+                    <li>Block system chosen as the safety approach.</li>
+                    <li>Sub-teams set up for PLC, sensors, operator panel and software.</li>
+                    <li>Preparing material for the Preliminary Design Review.</li>
+                </ul>
+                <div class="tags"><span>PLC</span><span>Block System</span><span>Sensors</span><span>Operator Panel</span><span>Ride Safety Logic</span></div>
+                <div class="draft-only todo"><b>Update after PDR:</b> feedback received, changes made and what comes next.</div>
+            </section>
+
+            <section class="cs-section" data-gallery>
+                <h2>The team</h2>
+                <div class="gallery one">
+                    <figure class="media" data-src="images/rec/team-tea-cpp.jpg" data-poster="" data-alt="Team photo in front of the TEA at CPP (Themed Entertainment Association) slides"><figcaption>Team photo in front of the TEA at CPP (Themed Entertainment Association) slides</figcaption></figure>
+                </div>
+                <div class="draft-only todo"><b>Confirm:</b> this is the whole TEA@CPP group, not only the coaster team, and that everyone is okay with it being public. Edit the caption or remove it.</div>
+            </section>
+
+            </main>
+
+    <footer><div class="container"><p>© 2026 Arriana Flores · Cal Poly Pomona · Electrical and Computer Engineering</p></div></footer>
+
+    <div class="action-bar" role="navigation" aria-label="Quick contact">
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/arrianaf" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <script src="fx.js"></script>
+    <script>
+        // Draft view: add ?draft to the address to see your to-do notes and empty media slots.
+        if (new URLSearchParams(location.search).has('draft')) document.documentElement.classList.add('draft');
+
+        // Media slots: fill data-src with an image or .mp4 path. Empty slots stay hidden from visitors.
+        document.querySelectorAll('.hero-media, figure.media').forEach(slot => {
+            const src = (slot.dataset.src || '').trim();
+            if (!src) {
+                slot.classList.add('draft-only', 'todo');
+                slot.insertAdjacentHTML('afterbegin', '<b>Empty media slot:</b> ' + (slot.dataset.alt || ''));
+                if (slot.tagName === 'FIGURE') slot.querySelector('figcaption').remove();
+                return;
+            }
+            let m;
+            if (/\.(mp4|webm)$/i.test(src)) {
+                m = document.createElement('video');
+                m.controls = true; m.preload = 'none'; m.playsInline = true;
+                if (slot.dataset.poster) m.poster = slot.dataset.poster;
+                m.setAttribute('aria-label', slot.dataset.alt || '');
+            } else {
+                m = document.createElement('img');
+                m.alt = slot.dataset.alt || ''; m.loading = 'lazy';
+            }
+            m.src = src;
+            slot.prepend(m);
+        });
+        // Hide the gallery if every slot in it is empty
+        document.querySelectorAll('[data-gallery]').forEach(sec => {
+            if (!sec.querySelector('figure.media:not(.draft-only)')) sec.classList.add('draft-only');
+        });
+    </script>
+</body>
+</html>

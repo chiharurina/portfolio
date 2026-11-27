@@ -2,7 +2,7 @@
 
 - `index.html`: home page with featured projects and the block system simulator
 - `projects.html`: all projects with filters
-- `escape-room.html`, `rose-float.html`: case studies (styles in `case-study.css`)
+- `escape-room.html` (show control side), `power-board.html` (power distribution side), `rose-float.html`, `ride-controls.html` (REC, in progress), `nl-robotics.html` (robotic arm senior project), `ieee-workshops.html` (IEEE ComSoc workshops), `gm-control.html` (Game Master Control Interface), `imaginations.html` (Disney Imaginations, Infinity Garden): case studies (styles in `case-study.css`)
 - `resume.pdf`: résumé. Replace the file to update it.
 
 ## Adding photos and video

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Retro Rewind Power Distribution Board | Arriana Flores</title>
+    <meta name="description" content="Case study: power and thermal design for a custom sensor board in a themed attraction, with LTspice simulation, thermal analysis and layout rules.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <div class="draft-banner">Draft view. Red dashed boxes are notes to you and never show to visitors. Remove ?draft from the address to see the public page.</div>
+    <header class="site">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Arriana Flores</a>
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="index.html#work">Work</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li class="desk"><a href="index.html#contact">Contact</a></li>
+                        <li class="desk"><a href="resume.pdf" target="_blank" rel="noopener" class="btn small">Résumé</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="cs-hero">
+                <a class="back" href="index.html#work">&larr; Selected work</a>
+                <p class="eyebrow">Power Electronics · Thermal Analysis · PCB Design</p>
+                <h1>Retro Rewind: Power Distribution Board</h1>
+                <p class="lead">I handled power distribution and the final thermal analysis for The Holy Grail, the custom sensor board William Dinkins and I designed for the escape room. I set pass/fail targets, simulated the rails in LTspice, did the thermal math, and turned the results into PCB layout rules.</p>
+
+                <div class="hero-media" data-src="images/escape-room/board-render.jpg" data-poster="" data-alt="The Holy Grail board, 3D render from the KiCad design"></div>
+
+                <div class="meta">
+                    <div><small>Role</small><b>Power distribution and thermal analysis</b></div>
+                    <div><small>Part of</small><b><a href="escape-room.html">Retro Rewind Escape Room</a></b></div>
+                    <div><small>Tools</small><b>LTspice, KiCad, oscilloscope</b></div>
+                    <div><small>Status</small><b>Built, tested and debugged</b></div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Overview</h2>
+                <p>The Holy Grail reads 12 radar presence sensors and sends their data to the show network (the <a href="escape-room.html">controls side</a> explains how). It has to run reliably for a full show on one 12 V supply, with a buck converter making 5 V, a linear regulator making 3.3 V, and a fan for cooling. Before layout I wrote down what each rail had to do, simulated it, and checked the heat.</p>
+                <div class="wins">
+                    <div class="win"><b>7</b><span>pass/fail checks set before layout</span></div>
+                    <div class="win"><b>3.295 V</b><span>simulated 3.3 V rail, well inside its window</span></div>
+                    <div class="win"><b>5.6 W</b><span>worst-case input power, fan running</span></div>
+                </div>
+            </section>
+
+            <section class="cs-section">
+                <h2>My role</h2>
+                <ul>
+                    <li>Designed the board with William Dinkins. I owned power distribution and the final temperature analysis.</li>
+                    <li>Defined the electrical and thermal pass/fail targets.</li>
+                    <li>Simulated the power path in LTspice and iterated until every check passed.</li>
+                    <li>Calculated the power loss and junction temperatures of the buck and the linear regulator.</li>
+                    <li>Turned the results into layout rules, and tested the built board with an oscilloscope.</li>
+                </ul>
+            </section>
+
+            <section class="cs-section">
+                <h2>Targets first</h2>
+                <p>I started with a table of what must pass and what breaks if it does not.</p>
+                <div class="tbl-wrap"><table class="tbl "><thead><tr><th>Signal</th><th>Must pass</th><th>Risk if it fails</th></tr></thead><tbody><tr><td>3.3 V rail, steady</td><td>3.28 to 3.32 V</td><td>UART errors, ESP32 brownout</td></tr><tr><td>5 V rail, steady</td><td>4.95 to 5.05 V</td><td>USB bridge communication issues</td></tr><tr><td>12 V sag when the fan starts</td><td>Under 500 mV</td><td>Sensor dropouts, sag on the main bus</td></tr><tr><td>Inrush current</td><td>Under 2.5 A</td><td>Fuses trip on startup</td></tr><tr><td>Inductor peak current</td><td>Under 3 A</td><td>Inductor saturates</td></tr><tr><td>Buck junction temperature</td><td>Under 150 °C</td><td>Buck converter burns out</td></tr><tr><td>LDO junction temperature</td><td>Under 125 °C</td><td>LDO thermal shutdown</td></tr></tbody></table></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Simulation</h2>
+                <p>The LTspice model covers the fused 12 V input, the buck stage, the 5 V rail, the 3.3 V regulator, pulsed sensor and fan loads, and injected switching ripple. Early runs showed 3.3 V rail errors. I worked through them in steps: fixed a netlist error, then tuned the buck inductor (trying 22 µH, then 4.7 µH), then moved on to temperatures, found the buck running too hot, updated the fuse and load values, and reran until everything passed.</p>
+                <div class="tbl-wrap"><table class="tbl "><thead><tr><th>Check</th><th>Simulated result</th><th>Target</th></tr></thead><tbody><tr><td>3.3 V rail</td><td>3.295 V, about 36 µV peak-to-peak ripple</td><td>3.28 to 3.32 V</td></tr><tr><td>5 V rail ripple</td><td>About 36 mV peak-to-peak</td><td>5 V within 4.95 to 5.05 V</td></tr><tr><td>Startup inrush</td><td>0.27 A peak</td><td>Under 2.5 A</td></tr><tr><td>Buck temperature rise</td><td>75 °C</td><td>Junction under 150 °C</td></tr></tbody></table></div>
+                <p class="caption">These are simulation results, not bench measurements. The bench tests are in the gallery.</p>
+                <div class="gallery"><figure class="media" data-src="images/escape-room/power-board-ltspice.webp" data-poster="" data-alt="LTspice model: input, buck stage, 5 V rail, ripple source and pulsed load currents"><figcaption>LTspice model: input, buck stage, 5 V rail, ripple source and pulsed load currents</figcaption></figure><figure class="media" data-src="images/escape-room/power-board-thermal.webp" data-poster="" data-alt="Thermal models for the buck and the 3.3 V regulator"><figcaption>Thermal models for the buck and the 3.3 V regulator</figcaption></figure></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Thermal analysis</h2>
+                <p>The 3.3 V regulator is linear, so it burns the 1.7 V drop across it as heat: 1.7 V at 0.45 A is 0.765 W. For the buck I used the 90% efficiency from simulation on the 3.19 W input, which leaves about 0.3 W of loss.</p>
+                <div class="tbl-wrap"><table class="tbl wide"><thead><tr><th></th><th>Power lost</th><th>Thermal resistance</th><th>Temp rise</th><th>Junction</th><th>Limit</th><th>Margin</th></tr></thead><tbody><tr><td>AP63205 buck</td><td>0.3 W</td><td>250 °C/W</td><td>75 °C</td><td>100 °C</td><td>150 °C</td><td>50 °C</td></tr><tr><td>LM3940 LDO</td><td>0.765 W</td><td>50 °C/W</td><td>38 °C</td><td>63 °C</td><td>125 °C</td><td>62 °C</td></tr></tbody></table></div>
+                <p>Junction temperatures assume a 25 °C ambient. The first pass put the buck at 67% of its thermal limit at nominal load, which I flagged as needing attention. The board handles that heat with a thermistor-driven fan and the layout rules below. At 12 V the board draws 3.192 W (0.266 A) normally and 5.592 W (0.466 A) with the fan running.</p>
+                <div class="draft-only todo"><b>Optional:</b> if you re-run the LTspice model with the final board values, add the final buck temperature here for a before and after.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Thermal control in hardware</h2>
+                <p>The fan does not depend on firmware. Two thermistors sit by the buck and the linear regulator and feed a comparator that switches the fan on at about 65 °C, with OR logic so either hot spot turns it on. The fan has a soft start of about half a second, and plugs into a simple 2-pin header so it can be swapped quickly. I used the thermistor equation (10 kΩ, β of 3435) to pick resistor values for each target temperature from 55 to 80 °C.</p>
+                <div class="gallery one"><figure class="media" data-src="images/escape-room/fan-controller.jpg" data-poster="" data-alt="Fan controller schematic: two thermistors, a comparator, a soft-start and a 2-pin fan header"><figcaption>Fan controller schematic: two thermistors, a comparator, a soft-start and a 2-pin fan header</figcaption></figure></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Layout rules from the analysis</h2>
+                <ul>
+                    <li>Copper pour of about 1 square inch under the buck converter, with 4 thermal vias under its package.</li>
+                    <li>5 V capacitors within 2 mm of the buck output, and 3.3 V capacitors within 2 mm of the regulator output.</li>
+                    <li>Short, wide traces on the buck switching loop.</li>
+                </ul>
+                <div class="tags"><span>LTspice</span><span>KiCad</span><span>AP63205 buck</span><span>LM3940 LDO</span><span>Thermal analysis</span><span>Thermistor fan control</span><span>PCB layout</span></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Engineering challenge</h2>
+                <p>The board failed in the field. I traced the fault down to a damaged ESD protection diode and fixed it.</p>
+                <div class="draft-only todo"><b>To write:</b> The story: the symptom, how you narrowed it down, what you measured, the fix, and what you changed so it would not happen again. This is the strongest part of the page.</div>
+            </section>
+
+            <section class="cs-section draft-only">
+                <h2>Lessons learned</h2>
+                <div class="draft-only todo"><b>To write:</b> Two or three things you would do differently, in your own words.</div>
+            </section>
+
+            <section class="cs-section" data-gallery>
+                <h2>Bench testing</h2>
+                <div class="gallery">
+                    <figure class="media" data-src="images/escape-room/scope-ripple.jpg" data-poster="" data-alt="Oscilloscope testing of the power board"><figcaption>Oscilloscope testing of the power board</figcaption></figure>
+                    <figure class="media" data-src="images/escape-room/scope-load.jpg" data-poster="" data-alt="Oscilloscope and multimeter measurements during power board testing"><figcaption>Oscilloscope and multimeter measurements during power board testing</figcaption></figure>
+                    <figure class="media" data-src="" data-poster="" data-alt="The built board in the cabinet"><figcaption>The built board in the cabinet</figcaption></figure>
+                </div>
+                <div class="draft-only todo"><b>To write:</b> What each scope shot measured (rail, probe point, load condition) and how it compared with the simulation. Only say they match if they do.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Want the details?</h2>
+                <p>I'm happy to walk through the model, the thermal math, or the failure analysis.</p>
+                <div class="next">
+                    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View résumé</a>
+                    <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email me</a>
+                    <a class="btn ghost" href="escape-room.html">Show control side</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer><div class="container"><p>© 2026 Arriana Flores · Cal Poly Pomona · Electrical and Computer Engineering</p></div></footer>
+
+    <div class="action-bar" role="navigation" aria-label="Quick contact">
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email</a>
+        <a class="btn ghost" href="https://linkedin.com/in/arrianaf" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <script src="fx.js"></script>
+    <script>
+        // Draft view: add ?draft to the address to see your to-do notes and empty media slots.
+        if (new URLSearchParams(location.search).has('draft')) document.documentElement.classList.add('draft');
+
+        // Media slots: fill data-src with an image or .mp4 path. Empty slots stay hidden from visitors.
+        document.querySelectorAll('.hero-media, figure.media').forEach(slot => {
+            const src = (slot.dataset.src || '').trim();
+            if (!src) {
+                slot.classList.add('draft-only', 'todo');
+                slot.insertAdjacentHTML('afterbegin', '<b>Empty media slot:</b> ' + (slot.dataset.alt || ''));
+                if (slot.tagName === 'FIGURE') slot.querySelector('figcaption').remove();
+                return;
+            }
+            let m;
+            if (/\.(mp4|webm)$/i.test(src)) {
+                m = document.createElement('video');
+                m.controls = true; m.preload = 'none'; m.playsInline = true;
+                if (slot.dataset.poster) m.poster = slot.dataset.poster;
+                m.setAttribute('aria-label', slot.dataset.alt || '');
+            } else {
+                m = document.createElement('img');
+                m.alt = slot.dataset.alt || ''; m.loading = 'lazy';
+            }
+            m.src = src;
+            slot.prepend(m);
+        });
+        // Hide the gallery if every slot in it is empty
+        document.querySelectorAll('[data-gallery]').forEach(sec => {
+            if (!sec.querySelector('figure.media:not(.draft-only)')) sec.classList.add('draft-only');
+        });
+    </script>
+</body>
+</html>

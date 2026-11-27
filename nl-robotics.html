@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Natural Language Robotic Control | Arriana Flores</title>
-    <meta name="description" content="Case study: an LLM, PostgreSQL and ROS2 pipeline that turns plain-English commands into robot motion.">
+    <title>Natural Language Robotic Arm | Arriana Flores</title>
+    <meta name="description" content="Senior project: a locally run, safety-checked pipeline that turns plain-English commands into robotic arm motion using an LLM, PostgreSQL and ROS2.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,102 +32,153 @@
         <div class="container">
             <section class="cs-hero">
                 <a class="back" href="index.html#work">&larr; Selected work</a>
-                <p class="eyebrow">Software · Robotics · Project Management</p>
-                <h1>Natural Language Robotic Control</h1>
-                <p class="lead">A robot that takes plain-English commands, built as one pipeline from language model to motion.</p>
+                <p class="eyebrow">Senior Project · Robotics · Software</p>
+                <h1>AI-Assisted Natural Language Robotic Arm</h1>
+                <p class="lead">A robotic arm that takes plain-English commands, typed or spoken, and runs only the motions that pass a safety check. Language model, database and ROS2 work as one pipeline that runs on local hardware.</p>
 
-                <!-- HERO MEDIA: put a photo or .mp4 path in data-src (and a poster image for video in data-poster) -->
-                <div class="hero-media" data-src="" data-poster="" data-alt="Natural Language Robotic Control demo"></div>
-                <div class="draft-only todo"><b>Hero media needed.</b> Best choice: a short clip of the robot responding to a command. Set <code>data-src</code> on the hero-media element.</div>
+                <div class="hero-media" data-src="images/robot-arm/arm-demo.mp4" data-poster="images/robot-arm/arm-demo-poster.jpg" data-alt="Saying a command out loud and the arm dancing, with the microphone and Raspberry Pi beside it"></div>
+                <p class="caption">Voice demo: a spoken command makes the arm dance.</p>
 
                 <div class="meta">
                     <div><small>Role</small><b>Project Manager</b></div>
-                    <div><small>Status</small><b>Completed</b></div>
-                    <div><small>Team</small><b>Multi-member team</b></div>
-                    <div><small>Key result</small><b>Under 1 s response</b></div>
+                    <div><small>Project</small><b>Senior project, May 2026</b></div>
+                    <div><small>Team</small><b>3 students, 1 advisor</b></div>
+                    <div><small>Key result</small><b>6 of 6 unsafe tests blocked</b></div>
                 </div>
             </section>
 
             <section class="cs-section">
                 <h2>Overview</h2>
-                <p>A modular framework that lets a robot take plain-English commands. An LLM, a database and ROS2 run as a single pipeline, built by a multi-member team that I managed end to end.</p>
+                <p>Robots are usually programmed by hand, which shuts out non-technical operators, breaks when requirements change, and increasingly leans on cloud AI that adds delay and needs the internet. Our senior project tackles all three: say or type a command, and the system interprets it, checks it and runs it without any programming and without a network connection.</p>
+                <p>I worked with Czyrone Agbayani and Mariam Nadeem under our advisor, Dr. Valerio Formicola, at Cal Poly Pomona.</p>
                 <div class="wins">
-                    <div class="win"><b>&lt; 1 s</b><span>response for pre-mapped commands</span></div>
-                    <div class="win"><b>100%</b><span>accuracy on the tested pre-mapped commands</span></div>
+                    <div class="win"><b>6 of 6</b><span>injected unsafe commands blocked before any motion</span></div>
+                    <div class="win"><b>&lt; 1 s</b><span>rule-based command interpretation</span></div>
+                    <div class="win"><b>0</b><span>execution failures in nominal tests</span></div>
                 </div>
             </section>
 
             <section class="cs-section">
                 <h2>My role</h2>
                 <ul>
-                    <li>Directed end-to-end development of the framework across a multi-member team.</li>
+                    <li>Project Manager: directed development of the framework across the team. I managed everything except the Groq and SQLite approach.</li>
                     <li>Integrated the LLM (Ollama), PostgreSQL and ROS2 into a single pipeline.</li>
-                    <li>Built a dual-interpreter command system in Python using Ollama and a rule-based fallback.</li>
-                    <li>Designed a PostgreSQL versioning schema that stores motion sequences as JSON and enables full rollback.</li>
+                    <li>Built a dual-interpreter command system in Python: a rule-based interpreter and a local LLM.</li>
+                    <li>Designed the PostgreSQL versioning schema that stores motion sequences as JSON and allows rollback.</li>
+                    <li>Wrote the senior project paper (EGR 4830).</li>
                 </ul>
-                <div class="draft-only todo"><b>To write:</b> Team size and which parts you coded yourself versus managed.</div>
+                
             </section>
 
             <section class="cs-section">
-                <h2>System architecture</h2>
-                <p>A typed command goes through two interpreters: an LLM and a rule-based fallback. The resulting motion sequence is stored with a version, then executed through ROS2.</p>
-                <div class="arch" role="img" aria-label="Simplified pipeline: plain-English command, dual interpreter with Ollama LLM and rule-based fallback, PostgreSQL versioned motion sequences, ROS2 execution.">
-                    <div class="layer"><div class="node"><b>Plain-English command</b></div></div>
-                    <div class="link"></div>
-                    <div class="layer">
-                        <div class="node"><b>LLM interpreter</b><span>Ollama</span></div>
-                        <div class="node"><b>Rule-based fallback</b><span>Python</span></div>
-                    </div>
-                    <div class="link"></div>
-                    <div class="layer"><div class="node bus"><b>PostgreSQL</b><span>motion sequences as JSON, versioned, full rollback</span></div></div>
-                    <div class="link"></div>
-                    <div class="layer"><div class="node"><b>ROS2</b><span>robot execution</span></div></div>
-                </div>
-                <p class="caption">Simplified illustration of the pipeline.</p>
-                <div class="draft-only todo"><b>To write:</b> Confirm the order of the stages, and say when the fallback takes over from the LLM.</div>
+                <h2>How it works</h2>
+                <p>A command moves through seven stages, and every stage after the interpreter works on structured data instead of free text.</p>
+                <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Stage</th><th>What it does</th><th>Built with</th></tr></thead><tbody>
+                    <tr><td>1. Input</td><td>Spoken (offline speech recognition) or typed command</td><td>Vosk, standard input</td></tr>
+                    <tr><td>2. Interpreter</td><td>Maps the phrase to known action names. Rule-based for pre-mapped phrases, local LLM for new wording</td><td>Python, Ollama</td></tr>
+                    <tr><td>3. Allowlist</td><td>Rejects any action name the robot does not know, before any lookup</td><td>Python</td></tr>
+                    <tr><td>4. Database</td><td>Returns the active motion sequence for each action</td><td>PostgreSQL</td></tr>
+                    <tr><td>5. Safety check</td><td>Validates every step against joint, speed and structure limits</td><td>Python</td></tr>
+                    <tr><td>6. Execution</td><td>Sends approved motion to the arm and reports status</td><td>ROS2 Jazzy</td></tr>
+                </tbody></table></div>
+                <p>The key design choice is how little the language model is allowed to do. It only turns a phrase into an action name, such as "pick_up_object". It never plans motion or writes code, so a confused model cannot invent a dangerous move.</p>
+                <p>The cost is that a wrong but valid mapping would pass the allowlist, and the safety layer would not notice. We documented this as a known limit. It is one reason the rule-based interpreter stays the first choice for commands it already knows.</p>
+                <div class="gallery one"><figure class="media" data-src="images/robot-arm/db-control-flow.jpg" data-poster="" data-alt="Database control flow diagram: input, interpreter, action list, PostgreSQL, validation, ROS execution"><figcaption>Control flow diagram from our poster</figcaption></figure></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Motion sequences with rollback</h2>
+                <p>Each action is stored in PostgreSQL as a list of steps (move one joint, move several joints, hand, or wait). Every edit creates a new version, and a flag marks which version is active, so a sequence can be changed or rolled back without touching code or deleting history.</p>
+                <p>That is the same workflow as show programming: change a cue, test it, and get back to the last good version fast.</p>
+                <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Table</th><th>Holds</th></tr></thead><tbody>
+                    <tr><td>actions</td><td>Action id, name (for example go_home), description</td></tr>
+                    <tr><td>action_versions</td><td>Version number, steps as JSON, and an active flag</td></tr>
+                </tbody></table></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Safety layer</h2>
+                <p>Before anything moves, the safety layer checks every step of the sequence for joint angle limits, speed limits, valid action type and correct structure. One bad value blocks the whole sequence. For example, with a joint limit of plus or minus 90 degrees, a 75 degree command passes and a 110 degree command is rejected with an error and no motion sent.</p>
+                <div class="tbl-wrap"><table class="tbl wide"><thead><tr><th>Injected fault</th><th>Caught by</th><th>Outcome</th></tr></thead><tbody>
+                    <tr><td>Joint angle above upper limit</td><td>Safety layer</td><td>Rejected, no motion</td></tr>
+                    <tr><td>Joint angle below lower limit</td><td>Safety layer</td><td>Rejected, no motion</td></tr>
+                    <tr><td>Speed above rated maximum</td><td>Safety layer</td><td>Rejected, no motion</td></tr>
+                    <tr><td>Malformed JSON from the LLM</td><td>Safety layer</td><td>Rejected, no motion</td></tr>
+                    <tr><td>Required step field missing</td><td>Safety layer</td><td>Rejected, no motion</td></tr>
+                    <tr><td>Action name not on the allowlist</td><td>Interpretation layer</td><td>Rejected before lookup</td></tr>
+                </tbody></table></div>
             </section>
 
             <section class="cs-section">
                 <h2>Results</h2>
+                <div class="tbl-wrap"><table class="tbl wide"><thead><tr><th>Command</th><th>Interpreter</th><th>Result</th><th>Time</th></tr></thead><tbody>
+                    <tr><td>"go home"</td><td>Rule-based</td><td>Pass</td><td>&lt; 1 s</td></tr>
+                    <tr><td>"wave hand"</td><td>Rule-based</td><td>Pass</td><td>&lt; 1 s</td></tr>
+                    <tr><td>"say hello and point left"</td><td>Rule-based</td><td>Pass, two actions</td><td>&lt; 1 s</td></tr>
+                    <tr><td>"pick up the object and go home"</td><td>Local LLM</td><td>Pass, two actions</td><td>3.8 s</td></tr>
+                    <tr><td>"do a dance and return home"</td><td>Local LLM</td><td>Pass, two actions</td><td>4.2 s</td></tr>
+                    <tr><td>"fly to the ceiling"</td><td>Local LLM</td><td>Rejected as invalid</td><td>4.1 s</td></tr>
+                </tbody></table></div>
                 <ul>
-                    <li>100% command accuracy with sub-1-second response time, measured on pre-mapped inputs.</li>
-                    <li>Any stored motion sequence can be rolled back to an earlier version.</li>
+                    <li>All five valid test commands were interpreted correctly, and no execution failures occurred. ROS2 feedback showed the arm's joint motion matched the planned sequences.</li>
+                    <li>The local LLM understood new multi-step wording in about 4 seconds without internet. The rule-based path is faster but only knows pre-mapped phrases.</li>
+                    <li>The test set was small by design, seven command scenarios and six injected faults, so 100% here shows the design works, not that it handles every phrasing.</li>
                 </ul>
-                <div class="tags"><span>Python</span><span>ROS2</span><span>Ollama</span><span>PostgreSQL</span><span>JSON</span></div>
-                <div class="draft-only todo"><b>To write:</b> How many pre-mapped commands were tested, and what happens with commands outside that set.</div>
+                <div class="tags"><span>Python</span><span>ROS2 Jazzy</span><span>Ollama</span><span>PostgreSQL</span><span>Vosk</span><span>Raspberry Pi</span></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>A second approach</h2>
+                <p>Our poster also describes a lighter second path, which I did not manage. A hosted AI model (Groq) picks approved actions from a small SQLite database and the system generates a Python script to run them on the arm. It gives quick command reuse alongside the PostgreSQL and ROS2 path. Both approaches ran the arm successfully.</p>
+                <div class="gallery one"><figure class="media" data-src="images/robot-arm/system-architecture.jpg" data-poster="" data-alt="System architecture diagram: REST API, AI layer, movement library, SQLite database, hardware layer"><figcaption>System architecture for the script-based path, from our poster</figcaption></figure></div>
+                <div class="draft-only todo"><b>Check:</b> The paper says the system needs no internet, but this path uses Groq, which is cloud-hosted. Say on the page that the fully offline mode is the Ollama and PostgreSQL path, or tell me how you want it worded.</div>
+            </section>
+
+            <section class="cs-section">
+                <h2>What's next</h2>
+                <ul>
+                    <li>Fully integrate the local LLM for more flexible language understanding.</li>
+                    <li>Real-time feedback from ROS status and event topics.</li>
+                    <li>A bigger action library, then computer vision for object detection and more autonomous behavior.</li>
+                    <li>Collision checks across several joints, which the current safety layer does not cover.</li>
+                </ul>
+                <div class="gallery one"><figure class="media" data-src="images/robot-arm/roadmap-ai-arm.jpg" data-poster="" data-alt="Implementation roadmap for the AI arm control, from our poster"><figcaption>Implementation roadmap, from our poster</figcaption></figure></div>
             </section>
 
             <section class="cs-section">
                 <h2>Why it matters for show control</h2>
-                <p>Versioned motion sequences with rollback are the same idea as show programming: you need to change a cue, test it, and get back to the last good version quickly.</p>
+                <p>Versioned motion sequences with rollback, a safety gate in front of every move, and an operator who does not have to touch code are the same ideas behind animatronic and show control programming.</p>
+            </section>
+
+            <section class="cs-section draft-only">
+                <h2>Engineering challenge</h2>
+                <div class="draft-only todo"><b>To write:</b> One problem you solved on this project and how. For example: getting the Pi, ROS2 and the arm driver to talk reliably.</div>
             </section>
 
             <section class="cs-section draft-only">
                 <h2>Lessons learned</h2>
-                <div class="draft-only todo"><b>To write:</b> Two or three takeaways in your own words.</div>
+                <div class="draft-only todo"><b>To write:</b> Two or three takeaways from managing the team and the system, in your own words.</div>
             </section>
 
             <section class="cs-section" data-gallery>
-                <h2>Gallery</h2>
+                <h2>Build photos</h2>
                 <div class="gallery">
-                    <figure class="media" data-src="" data-poster="" data-alt="Robot executing a spoken or typed command, short video"><figcaption>Robot executing a spoken or typed command, short video</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Pipeline diagram or terminal output"><figcaption>Pipeline diagram or terminal output</figcaption></figure>
+                    <figure class="media" data-src="images/robot-arm/desk-setup.jpg" data-poster="" data-alt="Test bench: laptop running the code, microphone, Raspberry Pi monitor and the green robotic arm"><figcaption>The test bench: code on the laptop, microphone, Raspberry Pi display and the arm</figcaption></figure>
+                    <figure class="media" data-src="images/robot-arm/arm-and-laptop.jpg" data-poster="" data-alt="The robotic arm next to a laptop showing code and terminal output"><figcaption>Testing the arm next to the code</figcaption></figure>
+                    <figure class="media" data-src="images/robot-arm/dofbot-arm.jpg" data-poster="" data-alt="Six-servo robotic arm with a camera and gripper"><figcaption>The six-servo arm hardware</figcaption></figure>
                 </div>
-                <div class="draft-only todo"><b>Before publishing media:</b> confirm you have permission to share team and collaborative project photos, and keep each video short and compressed (under about 5 MB) so it loads on expo wifi.</div>
+                <div class="draft-only todo"><b>Check:</b> the last image is the manufacturer product picture from your poster. Replace it with your own photo of the arm or delete it. Held back: the terminal photo (it shows network details) and the school logos.</div>
             </section>
-
 
             <section class="cs-section">
-                <h2>Want the details?</h2>
-                <p>I'm happy to walk through the design decisions, the wiring, or the code.</p>
-                <div class="next">
-                    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View résumé</a>
-                    <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email me</a>
-                    <a class="btn ghost" href="index.html#work">Back to selected work</a>
-                </div>
+                <h2>Paper and poster</h2>
+                <p>The full write-up covers the design, the test results and the limits we found. The poster summarizes the project in one page.</p>
+                <figure class="media" data-src="images/robot-arm/poster.jpg" data-poster="" data-alt="Senior project poster: Integrated SQL-to-ROS Motion Framework"><figcaption>Senior project poster</figcaption></figure>
+                <div class="next"><a class="btn ghost" href="docs/senior-project-paper.pdf" target="_blank" rel="noopener">Paper (PDF, 10 pages)</a><a class="btn ghost" href="docs/senior-project-poster.pdf" target="_blank" rel="noopener">Poster (PDF)</a></div>
+                <div class="draft-only todo"><b>Note:</b> the poster spells your name "Arianna" and names the project "Integrated SQL-to-ROS Motion Framework", while your paper uses "AI Assisted SQL to ROS Motion Framework". Fine to leave as is. The paper's title block lists the course, hours spent and information literacy lesson.</div>
             </section>
-        </div>
-    </main>
+
+            </main>
 
     <footer><div class="container"><p>© 2026 Arriana Flores · Cal Poly Pomona · Electrical and Computer Engineering</p></div></footer>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Retro Rewind Escape Room | Arriana Flores</title>
+    <title>Retro Rewind: Show Control and Animatronics | Arriana Flores</title>
     <meta name="description" content="Case study: control architecture, animatronics and show control for a multi-room themed attraction.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,12 +33,12 @@
             <section class="cs-hero">
                 <a class="back" href="index.html#work">&larr; Selected work</a>
                 <p class="eyebrow">Show Control · Animatronics · Systems Integration</p>
-                <h1>Retro Rewind Escape Room</h1>
-                <p class="lead">A multi-room interactive attraction, opened on campus. I led the engineering: control architecture, animatronics, and the show system that runs it.</p>
+                <h1>Retro Rewind: Show Control &amp; Animatronics</h1>
+                <p class="lead">The controls side of a multi-room interactive attraction that opened on campus. I led the engineering: control architecture, animatronics, and the show system that runs it. The custom power board has <a href="power-board.html">its own page</a>.</p>
 
                 <!-- HERO MEDIA: put a photo or .mp4 path in data-src (and a poster image for video in data-poster) -->
-                <div class="hero-media" data-src="" data-poster="" data-alt="Retro Rewind Escape Room, finished attraction"></div>
-                <div class="draft-only todo"><b>Hero media needed.</b> Best choice: a 10 second clip or a wide photo of the finished room with effects running. Set <code>data-src</code> on the hero-media element.</div>
+                <div class="hero-media" data-src="images/escape-room/hero-animatronic.jpg" data-poster="" data-alt="Me with a finished animatronic head and costume, eyes lit"></div>
+                <div class="draft-only todo"><b>Hero:</b> currently the finished animatronic selfie. Swap in a wide photo or short clip of the finished room later if you have one.</div>
 
                 <div class="meta">
                     <div><small>Role</small><b>Engineering Chief</b></div>
@@ -96,21 +96,43 @@
             </section>
 
             <section class="cs-section">
+                <h2>Sensor network board: "The Holy Grail"</h2>
+                <p>Players are tracked by 24 GHz radar presence sensors, so the show needed one board that could read many of them reliably. William Dinkins and I designed <b>The Holy Grail</b>, an ESP32 board that reads <b>12 LD2410C radar sensors</b> and passes their data to the show network, where the PLC handles the puzzle logic. I owned the board's power distribution and final temperature analysis.</p>
+                <ul>
+                    <li>An ESP32 addresses a 3-to-8 line decoder, using 3 pins to select one of 6 lanes.</li>
+                    <li>Each lane is an SC16IS752 dual-UART bridge, so each bridge reads 2 sensors. Six bridges give 12 sensors per ESP32.</li>
+                    <li>A W5500 Ethernet chip sends the data out to the show network.</li>
+                    <li>The original target was 24 sensors on one board. Reaching 24 takes two boards.</li>
+                </ul>
+                <div class="gallery"><figure class="media" data-src="images/escape-room/board-render.jpg" data-poster="" data-alt="The Holy Grail board, 3D render from the KiCad design"><figcaption>The Holy Grail board, 3D render from the KiCad design</figcaption></figure><figure class="media" data-src="images/escape-room/sensor-block-diagram.jpg" data-poster="" data-alt="Block diagram: ESP32, decoder, six UART bridges, 12 radar sensors, Ethernet out to the PLC"><figcaption>Block diagram: ESP32, decoder, six UART bridges, 12 radar sensors, Ethernet out to the PLC</figcaption></figure></div>
+                <p>The board's <a href="power-board.html">power and thermal design</a> has its own page.</p>
+            </section>
+
+            <section class="cs-section">
+                <h2>PLC logic and show flow</h2>
+                <p>I wrote the control logic for the whole escape room as scene-by-scene flowcharts, because each scene has to behave when players do unexpected things. I also built the PLC ladder logic for the Demogorgon sequence.</p>
+                <div class="gallery one"><figure class="media" data-src="images/escape-room/show-flowchart.webp" data-poster="" data-alt="Scene-by-scene show logic flowcharts (maintenance room, Tron, temple room, haunted house, waiting room)"><figcaption>Scene-by-scene show logic flowcharts (maintenance room, Tron, temple room, haunted house, waiting room) · <a href="images/escape-room/show-flowchart.webp" target="_blank" rel="noopener">open full size</a></figcaption></figure></div>
+                <p>The Demogorgon ladder logic reads start and stop commands from the game master over Modbus TCP, gates everything behind an emergency stop and a system-enable interlock, and runs a timed out, hold and return motion with forward and reverse outputs that cannot be on together, and sends the mouth trigger to the animatronic controller.</p>
+                <div class="gallery"><figure class="media" data-src="images/escape-room/plc-ladder-1.webp" data-poster="" data-alt="Ladder rungs 1 to 6: e-stop input, Modbus TCP read of game master commands, start/stop latch"><figcaption>Ladder rungs 1 to 6: e-stop input, Modbus TCP read of game master commands, start/stop latch</figcaption></figure><figure class="media" data-src="images/escape-room/plc-ladder-2.webp" data-poster="" data-alt="Ladder rungs 7 to 12: Modbus write to the animatronic controller and three sequence timers"><figcaption>Ladder rungs 7 to 12: Modbus write to the animatronic controller and three sequence timers</figcaption></figure><figure class="media" data-src="images/escape-room/plc-ladder-3.webp" data-poster="" data-alt="Ladder rungs 11 to 18: forward and reverse interlocks and reset conditions"><figcaption>Ladder rungs 11 to 18: forward and reverse interlocks and reset conditions</figcaption></figure><figure class="media" data-src="images/escape-room/plc-ladder-4.webp" data-poster="" data-alt="Ladder rungs 12 to 18: motor outputs and demo reset"><figcaption>Ladder rungs 12 to 18: motor outputs and demo reset</figcaption></figure></div>
+            </section>
+
+            <section class="cs-section">
+                <h2>Design and team process</h2>
+                <p>The animatronics went through design reviews with the team. This slide is from a review of an earlier concept, a pulley-driven figure with servo-driven forearms and face flaps, and what that design would cost in support and moment loads.</p>
+                <div class="gallery"><figure class="media" data-src="images/escape-room/design-review-pulley.jpg" data-poster="" data-alt="Design review: an earlier pulley-system animatronic concept (teammate's sketch), with pros and cons"><figcaption>Design review: an earlier pulley-system animatronic concept, with pros and cons</figcaption></figure><figure class="media" data-src="images/escape-room/team-presentation.jpg" data-poster="" data-alt="Team presentation, Escape Room Project 2026"><figcaption>Team presentation, Escape Room Project 2026</figcaption></figure></div>
+            </section>
+
+            <section class="cs-section">
                 <h2>Technical contributions</h2>
                 <ul>
                     <li><b>Control architecture.</b> Designed the system around an AutomationDirect PLC and 10+ ESP32 devices communicating over MQTT.</li>
                     <li><b>Game master interface.</b> Designed and built the custom web page the game master uses to monitor and run the rooms in real time.</li>
-                    <li><b>Custom control board.</b> Co-designed a custom PCB for the show with a teammate. Power delivery was simulated in LTspice before layout.</li>
+                    <li><b>Sensor network board.</b> Co-designed The Holy Grail, an ESP32 board that reads 12 radar presence sensors, and owned its power distribution. <a href="power-board.html">Its power and thermal design is on the power page.</a></li>
+                    <li><b>Show logic and PLC.</b> Wrote the control flowcharts for the whole escape room and the Demogorgon ladder logic, with Modbus TCP, e-stop and system-enable interlocks.</li>
                     <li><b>Animatronic figures.</b> Designed three characters in Fusion 360 and Maya using marionette principles, and reached fluid motion through iterative prototyping and 3D printing.</li>
                     <li><b>Cue documentation.</b> Wrote the lighting and sound cue documentation that keeps a multi-room show running on time.</li>
                 </ul>
-                <div class="tags"><span>AutomationDirect PLC</span><span>ESP32</span><span>MQTT</span><span>Fusion 360</span><span>Maya</span><span>3D printing</span><span>LTspice</span><span>JavaScript</span></div>
-            </section>
-
-            <section class="cs-section">
-                <h2>Engineering challenge</h2>
-                <p>The custom control board failed in the field. I traced the fault down to a damaged ESD protection diode and fixed it.</p>
-                <div class="draft-only todo"><b>To write:</b> Expand this into the story: what the symptom was, how you narrowed it down, what you measured, what you changed so it would not happen again. This is the strongest part of the page for an engineer reading it.</div>
+                <div class="tags"><span>AutomationDirect PLC</span><span>ESP32</span><span>MQTT</span><span>Fusion 360</span><span>Maya</span><span>3D printing</span><span>JavaScript</span></div>
             </section>
 
             <section class="cs-section draft-only">
@@ -136,13 +158,13 @@
                 <h2>Gallery</h2>
                 <div class="gallery">
                     <figure class="media" data-src="" data-poster="" data-alt="Finished attraction, wide shot or short walkthrough video"><figcaption>Finished attraction, wide shot or short walkthrough video</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Behind the scenes: electronics and mechanisms"><figcaption>Behind the scenes: electronics and mechanisms</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Wiring and control cabinet"><figcaption>Wiring and control cabinet</figcaption></figure>
+                    <figure class="media" data-src="images/escape-room/head-front.jpg" data-poster="" data-alt="3D-printed animatronic head before costuming"><figcaption>3D-printed animatronic head before costuming</figcaption></figure>
+                    <figure class="media" data-src="images/escape-room/wiring-head.jpg" data-poster="" data-alt="Team members wiring the animatronic head"><figcaption>Team members wiring the animatronic head</figcaption></figure>
+                    <figure class="media" data-src="images/escape-room/puzzle-box.jpg" data-poster="" data-alt="Mechanism prop: solenoid, gear train and hopper inside a wooden crate"><figcaption>Mechanism prop: solenoid, gear train and hopper inside a wooden crate</figcaption></figure>
+                    <figure class="media" data-src="images/escape-room/control-station.jpg" data-poster="" data-alt="Show control station: cue timeline software and live terminal output"><figcaption>Show control station: cue timeline software and live terminal output</figcaption></figure>
+                    <figure class="media" data-src="images/escape-room/team-opening.jpg" data-poster="" data-alt="Team members at the attraction"><figcaption>Team members at the attraction</figcaption></figure>
                     <figure class="media" data-src="" data-poster="" data-alt="Fusion 360 and Maya models"><figcaption>Fusion 360 and Maya models</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Animatronic prototypes and 3D printed parts"><figcaption>Animatronic prototypes and 3D printed parts</figcaption></figure>
-                    <figure class="media" data-src="" data-poster="" data-alt="Game master interface on screen"><figcaption>Game master interface on screen</figcaption></figure>
                 </div>
-                <div class="draft-only todo"><b>Before publishing media:</b> confirm you have permission to share team and collaborative project photos, and keep each video short and compressed (under about 5 MB) so it loads on expo wifi.</div>
             </section>
 
 
@@ -152,7 +174,8 @@
                 <div class="next">
                     <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View résumé</a>
                     <a class="btn ghost" href="mailto:arriana.f@outlook.com">Email me</a>
-                    <a class="btn ghost" href="rose-float.html">Next: Rose Float</a>
+                    <a class="btn ghost" href="power-board.html">Next: Power Board</a>
+                    <a class="btn ghost" href="rose-float.html">Rose Float</a>
                 </div>
             </section>
         </div>

@@ -106,6 +106,21 @@
         .feature-media .num { font-family: 'Crimson Pro', serif; font-size: 4.5rem; font-weight: 600; line-height: 0.9; color: var(--text-dark); opacity: 0.18; }
         .feature-media.has-photo .num { display: none; }
         .feature-media .status { position: relative; padding: 4px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.8rem; font-weight: 500; }
+        /* Photo slideshow inside featured cards */
+        .feature-media .slides { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .feature-media .slides::-webkit-scrollbar { display: none; }
+        .feature-media .slide { flex: 0 0 100%; min-width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: var(--off-white, #FAFAFA); }
+        .feature-media .slide img { position: static; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .feature-media .slide.contain img { object-fit: contain; background: #fff; }
+        .feature-media .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 4px; z-index: 2; }
+        .feature-media .dots button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+        .feature-media .dots button::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.75); box-shadow: 0 0 0 1px rgba(0,0,0,0.35); transition: width 0.2s, background 0.2s; }
+        .feature-media .dots button[aria-current="true"]::after { width: 20px; border-radius: 4px; background: var(--green, #B3D380); }
+        .feature-media .arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.9); font-size: 1.2rem; line-height: 1; cursor: pointer; display: none; }
+        .feature-media .arrow.prev { left: 10px; } .feature-media .arrow.next { right: 10px; }
+        @media (hover: hover) { .feature-media .arrow { display: grid; place-items: center; opacity: 0; transition: opacity 0.2s; } .feature-media:hover .arrow, .feature-media:focus-within .arrow { opacity: 1; } }
+        .feature-media .count { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 1px solid var(--line); font-size: 0.75rem; font-weight: 500; }
+        .feature-media .status { z-index: 2; }
         .feature-body { padding: 18px; }
         .feature-body .role { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-ink); }
         .feature-body h3 { font-size: 1.7rem; margin: 6px 0 8px; }
@@ -321,12 +336,12 @@
         <section id="work" class="section">
             <div class="container">
                 <h2>Selected Engineering Work</h2>
-                <p class="sub">Three projects where I designed, programmed and integrated the systems behind the experience.</p>
+                <p class="sub">Three projects where I designed, programmed and integrated the systems behind the experience. Swipe the photos, then tap View Project to dig in.</p>
 
                 <!-- To add a card photo: put the image path in data-photo, e.g. data-photo="images/escape-room.jpg" -->
                 <div class="features">
                     <article class="feature">
-                        <div class="feature-media" data-photo="" data-alt="Retro Rewind Escape Room"><span class="num" aria-hidden="true">01</span></div>
+                        <div class="feature-media" data-alt="Retro Rewind Escape Room" data-photos="images/escape-room/hero-animatronic.jpg|Animatronic character from the Retro Rewind escape room|50% 18%, images/escape-room/board-render.jpg|The Holy Grail custom sensor board|contain, images/escape-room/control-station.jpg|Control station running the show|50% 55%, images/escape-room/puzzle-box.jpg|Puzzle box with a motor mechanism|50% 45%"><span class="num" aria-hidden="true">01</span></div>
                         <div class="feature-body">
                             <span class="role">Show Control · Animatronics · Systems Integration</span>
                             <h3>Multi-Room Interactive Attraction</h3>
@@ -336,12 +351,12 @@
                                 <li>PLC plus 10+ ESP32 devices and 12 presence sensors on one MQTT network</li>
                             </ul>
                             <div class="tags"><span>AutomationDirect PLC</span><span>ESP32</span><span>MQTT</span><span>Fusion 360</span><span>Maya</span><span>3D printing</span></div>
-                            <div class="feature-actions"><a class="btn" href="escape-room.html">View Project</a></div>
+                            <div class="feature-actions"><a class="btn" href="escape-room.html">View Project</a><a class="btn ghost" href="power-board.html">Power Board</a></div>
                         </div>
                     </article>
 
                     <article class="feature">
-                        <div class="feature-media" data-photo="" data-alt="Cal Poly Universities Rose Float"><span class="num" aria-hidden="true">02</span></div>
+                        <div class="feature-media" data-alt="Cal Poly Universities Rose Float" data-photos="images/rose-float/bench-test-poster.jpg|Bench test with live timing graphs|50% 50%, images/rose-float/cabinet.jpg|Show control cabinet with Gilderfluke controllers|50% 50%, images/rose-float/hydraulic-panel.jpg|Hydraulic and engine control panel|50% 40%, images/rose-float/connector-panel.jpg|Numbered connector panel|50% 50%"><span class="num" aria-hidden="true">02</span></div>
                         <div class="feature-body">
                             <span class="role">Show Control · Hydraulic Animation</span>
                             <h3>Rose Parade Float Show Control</h3>
@@ -356,17 +371,17 @@
                     </article>
 
                     <article class="feature">
-                        <div class="feature-media" data-photo="" data-alt="Ride engineering competition coaster"><span class="num" aria-hidden="true">03</span><span class="status">In development</span></div>
+                        <div class="feature-media" data-alt="Ride engineering competition coaster controls" data-photos="images/rec/operator-panel-sketch.jpg|Operator control panel concept sketch|contain, images/rec/simulator.jpg|Block system simulator|50% 50%"><span class="num" aria-hidden="true">03</span><span class="status">In progress</span></div>
                         <div class="feature-body">
                             <span class="role">Ride Controls · PLC Programming</span>
                             <h3>Ride Engineering Competition</h3>
-                            <p>As Controls Lead I'm designing the control system for a competition roller coaster. The work is in the design stage.</p>
+                            <p>As Controls Lead I'm designing the control system for a competition roller coaster. The design is in progress and we're preparing for our Preliminary Design Review.</p>
                             <ul class="wins-list">
                                 <li>Designing block-zone logic with fail-safe sensor behavior</li>
                                 <li>Defining dispatch interlocks and coordinating four controls sub-teams</li>
                             </ul>
                             <div class="tags"><span>AutomationDirect PLC</span><span>Block-zone logic</span><span>Dispatch interlocks</span></div>
-                            <div class="feature-actions"><a class="btn" href="#demo">Try the simulator</a><a class="btn ghost" href="projects.html#project-04">View Project</a></div>
+                            <div class="feature-actions"><a class="btn" href="#demo">Try the simulator</a><a class="btn ghost" href="ride-controls.html">View Project</a></div>
                         </div>
                     </article>
                 </div>
@@ -376,17 +391,17 @@
                     <a class="work-card" href="ngcp-uav.html">
                         <span class="role">Team Lead · Northrop Grumman Collaboration Project</span>
                         <h3>UAV Flight Stack and Telemetry</h3>
-                        <p>Raspberry Pi and Pixhawk integration with KrakenSDR telemetry. The same embedded communication skills a show network needs.</p>
+                        <p>Raspberry Pi and CubePilot Orange+ integration with KrakenSDR telemetry. The same embedded communication skills a show network needs.</p>
                     </a>
                     <a class="work-card" href="nl-robotics.html">
                         <span class="role">Project Manager</span>
-                        <h3>Natural Language Robotic Control</h3>
-                        <p>A robot that takes plain-English commands through an LLM with a rule-based fallback, built on ROS2 and PostgreSQL.</p>
+                        <h3>Natural Language Robotic Arm</h3>
+                        <p>Senior project: a robotic arm that takes spoken or typed commands through a local LLM and rule-based fallback, with a safety check before every move.</p>
                     </a>
-                    <a class="work-card" href="projects.html">
+                    <a class="work-card" href="imaginations.html">
                         <span class="role">Team Leader · Quarterfinalist</span>
                         <h3>Disney Imaginations</h3>
-                        <p>Turned lighting circuitry and power distribution feasibility into a narrative architectural model in Revit.</p>
+                        <p>Led a four-major team on Infinity Garden, a campus garden and amphitheater, and engineered its solar, battery and generator lighting system.</p>
                     </a>
                 </div>
                 <p class="center"><a href="projects.html" class="btn ghost">See all projects</a></p>
@@ -470,7 +485,7 @@
                     <div><h3>Controls and show control</h3><div class="tags"><span>AutomationDirect PLCs</span><span>Gilderfluke PC-MACs</span><span>MQTT</span><span>Block systems</span></div></div>
                     <div><h3>Hardware and embedded</h3><div class="tags"><span>ESP32</span><span>Arduino</span><span>Raspberry Pi</span><span>I2C</span><span>UART</span></div></div>
                     <div><h3>Programming</h3><div class="tags"><span>C/C++</span><span>C#</span><span>Python</span><span>JavaScript</span><span>PowerShell</span></div></div>
-                    <div><h3>Design tools</h3><div class="tags"><span>AutoCAD Electrical</span><span>MATLAB/Simulink</span><span>Fusion 360</span><span>Revit</span><span>Maya</span></div></div>
+                    <div><h3>Design tools</h3><div class="tags"><span>AutoCAD Electrical</span><span>MATLAB/Simulink</span><span>Fusion 360</span><span>Maya</span></div></div>
                 </div>
             </div>
         </section>
@@ -847,13 +862,33 @@
             setTimeout(next, HOLD);
         })();
 
-        // Featured card photos
+        // Featured card photo slideshows: swipe, arrows, dots, gentle auto-advance
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.querySelectorAll('.feature-media').forEach(m => {
-            const src = (m.dataset.photo || '').trim();
-            if (!src) return;
-            const img = document.createElement('img');
-            img.src = src; img.alt = m.dataset.alt || ''; img.loading = 'lazy';
-            m.prepend(img); m.classList.add('has-photo');
+            const items = (m.dataset.photos || '').split(',').map(t => t.trim()).filter(Boolean).map(t => { const [src, alt, pos] = t.split('|'); return { src, alt: alt || m.dataset.alt || '', pos: pos || '50% 50%' }; });
+            if (!items.length) return;
+            const track = document.createElement('div'); track.className = 'slides'; track.setAttribute('role', 'group'); track.setAttribute('aria-roledescription', 'carousel'); track.setAttribute('aria-label', (m.dataset.alt || 'Project') + ' photos');
+            items.forEach((it, i) => {
+                const s = document.createElement('div'); s.className = 'slide' + (it.pos === 'contain' ? ' contain' : '');
+                const img = document.createElement('img'); img.src = it.src; img.alt = it.alt; img.loading = i ? 'lazy' : 'eager'; img.decoding = 'async';
+                if (it.pos !== 'contain') img.style.objectPosition = it.pos;
+                s.appendChild(img); track.appendChild(s);
+            });
+            m.prepend(track); m.classList.add('has-photo');
+            if (items.length < 2) return;
+            const dots = document.createElement('div'); dots.className = 'dots';
+            const btns = items.map((it, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show photo ' + (i + 1) + ' of ' + items.length); b.addEventListener('click', () => go(i)); dots.appendChild(b); return b; });
+            const mk = (cls, label, txt, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'arrow ' + cls; b.setAttribute('aria-label', label); b.textContent = txt; b.addEventListener('click', () => go(idx + d)); return b; };
+            const count = document.createElement('span'); count.className = 'count'; count.setAttribute('aria-hidden', 'true');
+            m.append(mk('prev', 'Previous photo', '\u2039', -1), mk('next', 'Next photo', '\u203A', 1), dots, count);
+            let idx = 0, paused = false, timer = null;
+            const sync = () => { btns.forEach((b, i) => b.toggleAttribute('aria-current', i === idx)); btns.forEach((b, i) => b.setAttribute('aria-current', i === idx ? 'true' : 'false')); count.textContent = (idx + 1) + ' / ' + items.length; };
+            function go(i) { idx = (i + items.length) % items.length; track.scrollTo({ left: track.children[idx].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' }); sync(); }
+            let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const n = Math.round(track.scrollLeft / track.children[0].getBoundingClientRect().width); if (n !== idx) { idx = n; sync(); } }, 80); }, { passive: true });
+            const stop = () => { paused = true; clearInterval(timer); }; 
+            ['pointerdown', 'touchstart', 'focusin', 'mouseenter'].forEach(ev => m.addEventListener(ev, stop, { passive: true }));
+            if (!reduceMotion) new IntersectionObserver(es => { clearInterval(timer); if (es[0].isIntersecting && !paused) timer = setInterval(() => go(idx + 1), 4200); }, { threshold: 0.6 }).observe(m);
+            sync();
         });
         reset();
 
